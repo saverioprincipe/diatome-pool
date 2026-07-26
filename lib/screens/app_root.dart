@@ -3,6 +3,9 @@ import 'home_screen.dart';
 import 'history_screen.dart';
 import 'calendar_screen.dart';
 import 'notifications_screen.dart';
+import 'settings_screen.dart';
+import 'guides_hub_screen.dart';
+import '../widgets/app_menu_sheet.dart';
 import '../state/pool_app_state.dart';
 import '../theme/app_theme.dart';
 
@@ -25,10 +28,14 @@ class _AppRootState extends State<AppRoot> {
     _state = PoolAppState();
     _state.addListener(_onStateChanged);
     _screens = [
-      HomeScreen(onNavigate: _navigate),
+      HomeScreen(
+        onNavigate: _navigate,
+        onOpenNotifications: _openNotifications,
+        onOpenMenu: _openMenu,
+      ),
       const CalendarScreen(),
       const HistoryScreen(),
-      const NotificationsScreen(),
+      NotificationsScreen(onBackToHome: _backToHome),
     ];
   }
 
@@ -48,6 +55,42 @@ class _AppRootState extends State<AppRoot> {
     setState(() {
       _currentIndex = index;
     });
+  }
+
+  void _openNotifications() {
+    setState(() {
+      _currentIndex = 3;
+    });
+  }
+
+  void _backToHome() {
+    setState(() {
+      _currentIndex = 0;
+    });
+  }
+
+  void _openMenu() {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: Colors.white,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (context) => AppMenuSheet(
+        onSettingsTap: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => const SettingsScreen()),
+          );
+        },
+        onGuidesTap: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => const GuidesHubScreen()),
+          );
+        },
+      ),
+    );
   }
 
   @override

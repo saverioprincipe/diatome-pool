@@ -3,7 +3,16 @@ import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 
 class HeroHeader extends StatelessWidget {
-  const HeroHeader({super.key});
+  final VoidCallback? onMenuTap;
+  final VoidCallback? onNotificationsTap;
+  final int unreadNotificationsCount;
+
+  const HeroHeader({
+    super.key,
+    this.onMenuTap,
+    this.onNotificationsTap,
+    this.unreadNotificationsCount = 0,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -43,8 +52,8 @@ class HeroHeader extends StatelessWidget {
                     children: [
                       _RoundIconButton(
                         icon: Icons.menu_rounded,
-                        semanticLabel: 'Menu',
-                        onTap: () {},
+                        semanticLabel: 'Apri menu',
+                        onTap: onMenuTap ?? () {},
                       ),
                       const Expanded(
                         child: Padding(
@@ -63,9 +72,11 @@ class HeroHeader extends StatelessWidget {
                       ),
                       _RoundIconButton(
                         icon: Icons.notifications_none_rounded,
-                        semanticLabel: 'Notifiche',
-                        showDot: true,
-                        onTap: () {},
+                        semanticLabel: unreadNotificationsCount > 0
+                            ? 'Apri notifiche, $unreadNotificationsCount avviso${unreadNotificationsCount > 1 ? 'i' : ''} da leggere'
+                            : 'Apri notifiche',
+                        badge: unreadNotificationsCount,
+                        onTap: onNotificationsTap ?? () {},
                       ),
                     ],
                   ),
@@ -92,13 +103,13 @@ class _RoundIconButton extends StatelessWidget {
     required this.icon,
     required this.semanticLabel,
     required this.onTap,
-    this.showDot = false,
+    this.badge = 0,
   });
 
   final IconData icon;
   final String semanticLabel;
   final VoidCallback onTap;
-  final bool showDot;
+  final int badge;
 
   @override
   Widget build(BuildContext context) {
@@ -128,16 +139,27 @@ class _RoundIconButton extends StatelessWidget {
               alignment: Alignment.center,
               children: [
                 Icon(icon, color: AppColors.navy, size: 28),
-                if (showDot)
-                  const Positioned(
-                    top: 9,
-                    right: 9,
-                    child: DecoratedBox(
+                if (badge > 0)
+                  Positioned(
+                    top: 8,
+                    right: 8,
+                    child: Container(
+                      constraints: const BoxConstraints(minWidth: 20, minHeight: 20),
+                      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
                       decoration: BoxDecoration(
                         color: AppColors.blue,
-                        shape: BoxShape.circle,
+                        borderRadius: BorderRadius.circular(6),
                       ),
-                      child: SizedBox(width: 10, height: 10),
+                      child: Center(
+                        child: Text(
+                          badge > 9 ? '9+' : badge.toString(),
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 9,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
                     ),
                   ),
               ],

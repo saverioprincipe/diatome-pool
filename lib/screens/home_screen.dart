@@ -9,10 +9,14 @@ import '../widgets/status_card.dart';
 
 class HomeScreen extends StatefulWidget {
   final Function(int)? onNavigate;
+  final VoidCallback? onOpenNotifications;
+  final VoidCallback? onOpenMenu;
 
   const HomeScreen({
     super.key,
     this.onNavigate,
+    this.onOpenNotifications,
+    this.onOpenMenu,
   });
 
   @override
@@ -49,11 +53,15 @@ class _HomeScreenState extends State<HomeScreen> {
           child: SingleChildScrollView(
             child: Stack(
               children: [
-                const Positioned(
+                Positioned(
                   top: 0,
                   left: 0,
                   right: 0,
-                  child: HeroHeader(),
+                  child: HeroHeader(
+                    onMenuTap: widget.onOpenMenu,
+                    onNotificationsTap: widget.onOpenNotifications,
+                    unreadNotificationsCount: _state.unreadActiveNotificationsCount,
+                  ),
                 ),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(18, 254, 18, 26),

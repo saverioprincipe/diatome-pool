@@ -8,7 +8,9 @@ import '../theme/app_theme.dart';
 import '../widgets/notification_card.dart';
 
 class NotificationsScreen extends StatefulWidget {
-  const NotificationsScreen({super.key});
+  final VoidCallback? onBackToHome;
+
+  const NotificationsScreen({super.key, this.onBackToHome});
 
   @override
   State<NotificationsScreen> createState() => _NotificationsScreenState();
@@ -78,7 +80,14 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     final activeNotifications = _state.getActiveNotifications();
     final resolvedNotifications = _state.getResolvedNotifications();
 
-    return Scaffold(
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
+        if (!didPop) {
+          widget.onBackToHome?.call();
+        }
+      },
+      child: Scaffold(
       backgroundColor: AppColors.background,
       body: SafeArea(
         child: Column(
@@ -90,7 +99,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   GestureDetector(
-                    onTap: () => Navigator.pop(context),
+                    onTap: () => widget.onBackToHome?.call(),
                     child: Container(
                       width: 40,
                       height: 40,
@@ -204,6 +213,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
             ),
           ],
         ),
+      ),
       ),
     );
   }
