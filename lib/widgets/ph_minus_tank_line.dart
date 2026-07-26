@@ -50,7 +50,7 @@ class PhMinusTankLine extends StatelessWidget {
                           width: 6,
                           height: 6,
                           decoration: const BoxDecoration(
-                            color: AppTheme.success,
+                            color: AppColors.success,
                             shape: BoxShape.circle,
                           ),
                         ),

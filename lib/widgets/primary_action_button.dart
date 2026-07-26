@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../screens/new_intervention_screen.dart';
 import '../theme/app_theme.dart';
 
 class PrimaryActionButton extends StatelessWidget {
@@ -13,7 +14,14 @@ class PrimaryActionButton extends StatelessWidget {
       child: Material(
         color: Colors.transparent,
         child: InkWell(
-          onTap: () {},
+          onTap: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const NewInterventionScreen(),
+              ),
+            );
+          },
           borderRadius: BorderRadius.circular(28),
           child: Ink(
             height: 66,

@@ -14,6 +14,13 @@ abstract final class AppColors {
 }
 
 abstract final class AppTheme {
+  // Color getters used throughout the app
+  static const textSecondary = AppColors.secondary;
+  static const lightGray = Color(0xFFF0F2F5);
+  static const aqua = AppColors.cyan;
+  static const dark = AppColors.navy;
+  static const success = AppColors.success;
+
   static ThemeData get light {
     return ThemeData(
       useMaterial3: true,

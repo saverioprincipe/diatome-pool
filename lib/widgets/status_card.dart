@@ -4,10 +4,26 @@ import '../theme/app_theme.dart';
 import 'metric_card.dart';
 
 class StatusCard extends StatelessWidget {
-  const StatusCard({super.key});
+  final double ph;
+  final double chlorine;
+  final int salt;
+  final DateTime? lastUpdateTime;
+
+  const StatusCard({
+    super.key,
+    required this.ph,
+    required this.chlorine,
+    required this.salt,
+    this.lastUpdateTime,
+  });
 
   @override
   Widget build(BuildContext context) {
+    final updateText = lastUpdateTime != null
+        ? 'Ultimo aggiornamento: ${lastUpdateTime!.day}/${lastUpdateTime!.month} '
+            '${lastUpdateTime!.hour.toString().padLeft(2, '0')}:${lastUpdateTime!.minute.toString().padLeft(2, '0')}'
+        : 'Ultimo aggiornamento: oggi, 08:30';
+
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.fromLTRB(18, 18, 18, 16),
@@ -25,15 +41,15 @@ class StatusCard extends StatelessWidget {
       ),
       child: Column(
         children: [
-          const Row(
+          Row(
             children: [
-              _SectionIcon(icon: Icons.waves_rounded, size: 44),
-              SizedBox(width: 13),
+              const _SectionIcon(icon: Icons.waves_rounded, size: 44),
+              const SizedBox(width: 13),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
+                    const Text(
                       'Stato piscina',
                       style: TextStyle(
                         color: AppColors.navy,
@@ -42,10 +58,10 @@ class StatusCard extends StatelessWidget {
                         letterSpacing: -0.2,
                       ),
                     ),
-                    SizedBox(height: 3),
+                    const SizedBox(height: 3),
                     Text(
-                      'Ultimo aggiornamento: oggi, 08:30',
-                      style: TextStyle(
+                      updateText,
+                      style: const TextStyle(
                         color: AppColors.secondary,
                         fontSize: 13,
                       ),
@@ -56,32 +72,32 @@ class StatusCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 18),
-          const Row(
+          Row(
             children: [
               Expanded(
                 child: MetricCard(
                   icon: Icons.text_fields_rounded,
                   label: 'pH',
-                  value: '7,4',
+                  value: ph.toStringAsFixed(1),
                   range: '7,2 – 7,6',
                 ),
               ),
-              SizedBox(width: 8),
+              const SizedBox(width: 8),
               Expanded(
                 child: MetricCard(
                   icon: Icons.water_drop_outlined,
                   label: 'Cloro',
-                  value: '1,8',
+                  value: chlorine.toStringAsFixed(1),
                   unit: 'ppm',
                   range: '1,0 – 2,0',
                 ),
               ),
-              SizedBox(width: 8),
+              const SizedBox(width: 8),
               Expanded(
                 child: MetricCard(
                   icon: Icons.bubble_chart_outlined,
                   label: 'Sale',
-                  value: '3.400',
+                  value: '$salt',
                   unit: 'ppm',
                   range: '2.700 – 4.000',
                 ),

@@ -50,13 +50,13 @@ class PoolStatusCard extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(
-                  color: AppTheme.success.withValues(alpha: 0.1),
+                  color: AppColors.success.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(6),
                 ),
                 child: Text(
                   'Regolare',
                   style: Theme.of(context).textTheme.labelLarge!.copyWith(
-                    color: AppTheme.success,
+                    color: AppColors.success,
                     fontSize: 12,
                   ),
                 ),

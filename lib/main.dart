@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'screens/home_screen.dart';
+import 'screens/app_root.dart';
 import 'theme/app_theme.dart';
 
 void main() {
@@ -16,7 +16,7 @@ class DiatomeApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'DIATOMÉ',
       theme: AppTheme.light,
-      home: const HomeScreen(),
+      home: const AppRoot(),
     );
   }
 }
