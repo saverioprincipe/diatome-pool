@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/intervention_record.dart';
 import '../models/scheduled_task.dart';
+import '../models/app_notification.dart';
 
 class PoolAppState extends ChangeNotifier {
   static final PoolAppState _instance = PoolAppState._internal();
@@ -19,6 +20,7 @@ class PoolAppState extends ChangeNotifier {
     _lastUpdateTime = null;
     _interventionHistory.clear();
     _scheduledTasks.clear();
+    _notifications.clear();
   }
 
   // Current pool status
@@ -33,6 +35,9 @@ class PoolAppState extends ChangeNotifier {
   // Scheduled tasks
   final List<ScheduledTask> _scheduledTasks = [];
 
+  // Notifications
+  final List<AppNotification> _notifications = [];
+
   // Getters
   double get currentPh => _currentPh;
   double get currentChlorine => _currentChlorine;
@@ -40,6 +45,11 @@ class PoolAppState extends ChangeNotifier {
   DateTime? get lastUpdateTime => _lastUpdateTime;
   List<InterventionRecord> get interventionHistory => List.unmodifiable(_interventionHistory);
   List<ScheduledTask> get scheduledTasks => List.unmodifiable(_scheduledTasks);
+  List<AppNotification> get notifications => List.unmodifiable(_notifications);
+
+  int get unreadActiveNotificationsCount {
+    return _notifications.where((n) => n.isActive && !n.isRead).length;
+  }
 
   // Get upcoming tasks (next 4, excluding completed)
   List<ScheduledTask> getUpcomingTasks() {
@@ -189,5 +199,221 @@ class PoolAppState extends ChangeNotifier {
 
       notifyListeners();
     }
+  }
+
+  // History filtering methods
+  List<InterventionRecord> getRecordsLast90Days() {
+    final now = DateTime.now();
+    final ninetyDaysAgo = now.subtract(const Duration(days: 90));
+    return _interventionHistory
+        .where((record) => record.timestamp.isAfter(ninetyDaysAgo))
+        .toList();
+  }
+
+  List<InterventionRecord> getRecordsByFilter({
+    InterventionType? type,
+    String? operator,
+    bool onlyWithNotes = false,
+  }) {
+    final last90Days = getRecordsLast90Days();
+    
+    var filtered = last90Days.where((record) {
+      if (type != null && record.type != type) return false;
+      if (operator != null && record.operator != operator) return false;
+      if (onlyWithNotes && (record.notes == null || record.notes!.isEmpty)) {
+        return false;
+      }
+      return true;
+    }).toList();
+
+    return filtered;
+  }
+
+  int getWaterControlsLast30Days() {
+    final now = DateTime.now();
+    final thirtyDaysAgo = now.subtract(const Duration(days: 30));
+    return _interventionHistory
+        .where((record) =>
+            record.type == InterventionType.waterControl &&
+            record.timestamp.isAfter(thirtyDaysAgo))
+        .length;
+  }
+
+  int getMaintenancesLast30Days() {
+    final now = DateTime.now();
+    final thirtyDaysAgo = now.subtract(const Duration(days: 30));
+    return _interventionHistory
+        .where((record) =>
+            record.type == InterventionType.maintenance &&
+            record.timestamp.isAfter(thirtyDaysAgo))
+        .length;
+  }
+
+  DateTime? getLastActivityDate() {
+    if (_interventionHistory.isEmpty) return null;
+    return _interventionHistory.first.timestamp;
+  }
+
+  List<String> getAllOperators() {
+    final operators = <String>{};
+    for (final record in _interventionHistory) {
+      operators.add(record.operator);
+    }
+    return operators.toList()..sort();
+  }
+
+  // Notification management
+  void _addNotification(AppNotification notification) {
+    _notifications.add(notification);
+    notifyListeners();
+  }
+
+  void markNotificationAsRead(String notificationId) {
+    final index = _notifications.indexWhere((n) => n.id == notificationId);
+    if (index != -1) {
+      _notifications[index] = _notifications[index].copyWith(isRead: true);
+      notifyListeners();
+    }
+  }
+
+  void closeNotification(String notificationId) {
+    final index = _notifications.indexWhere((n) => n.id == notificationId);
+    if (index != -1) {
+      _notifications[index] = _notifications[index].copyWith(isActive: false);
+      notifyListeners();
+    }
+  }
+
+  // Check if a notification with the same unique key already exists and is active
+  bool _hasActiveNotification(String uniqueKey) {
+    return _notifications.any((n) => n.id == uniqueKey && n.isActive);
+  }
+
+  // Create pH low notification if pH < 7.2
+  void checkAndCreateLowPhNotification(double ph) {
+    if (ph < 7.2) {
+      final notificationId = 'low-ph';
+      if (!_hasActiveNotification(notificationId)) {
+        _addNotification(AppNotification(
+          id: notificationId,
+          type: NotificationType.lowPh,
+          title: 'pH basso',
+          message: 'È necessario un intervento manuale.',
+          timestamp: DateTime.now(),
+          priority: NotificationPriority.urgente,
+          isRead: false,
+          isActive: true,
+        ));
+      }
+    } else {
+      // Close low pH notification if pH is normal
+      closeNotification('low-ph');
+    }
+  }
+
+  // Create tanica terminata notification
+  void createTanicaTerminataNotification() {
+    final notificationId = 'tanica-terminata';
+    if (!_hasActiveNotification(notificationId)) {
+      _addNotification(AppNotification(
+        id: notificationId,
+        type: NotificationType.tanicaTerminata,
+        title: 'Tanica pH− terminata',
+        message: 'Sostituisci la tanica.',
+        timestamp: DateTime.now(),
+        priority: NotificationPriority.urgente,
+        isRead: false,
+        isActive: true,
+      ));
+    }
+  }
+
+  // Close tanica terminata notification
+  void closeTanicaTerminataNotification() {
+    closeNotification('tanica-terminata');
+  }
+
+  // Check and create critical chlorine notification
+  void checkAndCreateCriticalChlorineNotification(double chlorine) {
+    // Too low
+    if (chlorine < 1.0) {
+      final notificationId = 'chlorine-too-low';
+      if (!_hasActiveNotification(notificationId)) {
+        _addNotification(AppNotification(
+          id: notificationId,
+          type: NotificationType.cloricoParaBasso,
+          title: 'Cloro critico',
+          message: 'È necessario un intervento manuale.',
+          timestamp: DateTime.now(),
+          priority: NotificationPriority.urgente,
+          isRead: false,
+          isActive: true,
+        ));
+      }
+    } else {
+      closeNotification('chlorine-too-low');
+    }
+
+    // Too high
+    if (chlorine > 4.0) {
+      final notificationId = 'chlorine-too-high';
+      if (!_hasActiveNotification(notificationId)) {
+        _addNotification(AppNotification(
+          id: notificationId,
+          type: NotificationType.cloricoParaAlto,
+          title: 'Cloro critico',
+          message: 'È necessario un intervento manuale.',
+          timestamp: DateTime.now(),
+          priority: NotificationPriority.urgente,
+          isRead: false,
+          isActive: true,
+        ));
+      }
+    } else {
+      closeNotification('chlorine-too-high');
+    }
+  }
+
+  // Check for overdue tasks (only one day after deadline, not every day)
+  void checkAndCreateOverdueTaskNotification() {
+    final now = DateTime.now();
+    final yesterday = DateTime(now.year, now.month, now.day - 1);
+
+    // Find important tasks that were due yesterday and still not completed
+    for (final task in _scheduledTasks) {
+      if (task.status != TaskStatus.completed &&
+          task.scheduledDate.year == yesterday.year &&
+          task.scheduledDate.month == yesterday.month &&
+          task.scheduledDate.day == yesterday.day) {
+        
+        final notificationId = 'overdue-${task.id}';
+        if (!_hasActiveNotification(notificationId)) {
+          _addNotification(AppNotification(
+            id: notificationId,
+            type: NotificationType.interventoInRitardo,
+            title: 'Intervento in ritardo',
+            message: task.title,
+            timestamp: DateTime.now(),
+            priority: NotificationPriority.normale,
+            isRead: false,
+            isActive: true,
+            relatedScheduledTaskId: task.id,
+          ));
+        }
+      }
+    }
+  }
+
+  // Close overdue notification when task is completed
+  void closeOverdueNotification(String taskId) {
+    closeNotification('overdue-$taskId');
+  }
+
+  List<AppNotification> getActiveNotifications() {
+    return _notifications.where((n) => n.isActive).toList();
+  }
+
+  List<AppNotification> getResolvedNotifications() {
+    return _notifications.where((n) => !n.isActive).toList();
   }
 }

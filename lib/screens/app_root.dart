@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'home_screen.dart';
 import 'history_screen.dart';
 import 'calendar_screen.dart';
+import 'notifications_screen.dart';
+import '../state/pool_app_state.dart';
 import '../theme/app_theme.dart';
 
 class AppRoot extends StatefulWidget {
@@ -15,15 +17,31 @@ class _AppRootState extends State<AppRoot> {
   int _currentIndex = 0;
 
   late final List<Widget> _screens;
+  late PoolAppState _state;
 
   @override
   void initState() {
     super.initState();
+    _state = PoolAppState();
+    _state.addListener(_onStateChanged);
     _screens = [
       HomeScreen(onNavigate: _navigate),
       const CalendarScreen(),
       const HistoryScreen(),
+      const NotificationsScreen(),
     ];
+  }
+
+  @override
+  void dispose() {
+    _state.removeListener(_onStateChanged);
+    super.dispose();
+  }
+
+  void _onStateChanged() {
+    if (mounted) {
+      setState(() {});
+    }
   }
 
   void _navigate(int index) {
@@ -39,6 +57,7 @@ class _AppRootState extends State<AppRoot> {
       bottomNavigationBar: _FloatingBottomBar(
         currentIndex: _currentIndex,
         onTap: _navigate,
+        unreadNotificationsCount: _state.unreadActiveNotificationsCount,
       ),
     );
   }
@@ -47,10 +66,12 @@ class _AppRootState extends State<AppRoot> {
 class _FloatingBottomBar extends StatelessWidget {
   final int currentIndex;
   final Function(int) onTap;
+  final int unreadNotificationsCount;
 
   const _FloatingBottomBar({
     required this.currentIndex,
     required this.onTap,
+    required this.unreadNotificationsCount,
   });
 
   @override
@@ -100,6 +121,13 @@ class _FloatingBottomBar extends StatelessWidget {
                     active: currentIndex == 2,
                     onTap: () => onTap(2),
                   ),
+                  _NavNotificationItem(
+                    icon: Icons.notifications_none_rounded,
+                    label: 'Notifiche',
+                    active: currentIndex == 3,
+                    badge: unreadNotificationsCount,
+                    onTap: () => onTap(3),
+                  ),
                 ],
               ),
             ),
@@ -135,6 +163,77 @@ class _NavItem extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Icon(icon, color: color, size: 27),
+              const SizedBox(height: 4),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  label,
+                  style: TextStyle(
+                    color: color,
+                    fontSize: 11,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _NavNotificationItem extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final bool active;
+  final int badge;
+  final VoidCallback onTap;
+
+  const _NavNotificationItem({
+    required this.icon,
+    required this.label,
+    required this.active,
+    required this.badge,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final color = active ? AppColors.blue : AppColors.secondary;
+    return Expanded(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 2),
+        child: GestureDetector(
+          onTap: onTap,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Stack(
+                children: [
+                  Icon(icon, color: color, size: 27),
+                  if (badge > 0)
+                    Positioned(
+                      right: 0,
+                      top: 0,
+                      child: Container(
+                        padding: const EdgeInsets.all(2),
+                        decoration: BoxDecoration(
+                          color: AppColors.blue,
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Text(
+                          badge > 99 ? '99+' : badge.toString(),
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 8,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
               const SizedBox(height: 4),
               FittedBox(
                 fit: BoxFit.scaleDown,

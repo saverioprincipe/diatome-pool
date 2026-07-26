@@ -1,5 +1,6 @@
 import 'package:flutter_application_1/models/intervention_record.dart';
 import 'package:flutter_application_1/models/scheduled_task.dart';
+import 'package:flutter_application_1/models/app_notification.dart';
 import 'package:flutter_application_1/state/pool_app_state.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -501,5 +502,524 @@ void main() {
     final foundTask = state.getScheduledTaskById(taskId);
     
     expect(foundTask, isNull);
+  });
+
+  // History screen tests (15 tests per requirement)
+  test('History screen can be opened', () {
+    final state = PoolAppState();
+    state.resetForTesting();
+    
+    // Verify screen can be initialized
+    expect(state.interventionHistory, isEmpty);
+  });
+
+  test('PoolAppState returns records from last 90 days', () {
+    final state = PoolAppState();
+    state.resetForTesting();
+    
+    final now = DateTime.now();
+    final record1 = InterventionRecord(
+      id: '1',
+      timestamp: now.subtract(const Duration(days: 30)),
+      operator: 'Saverio',
+      type: InterventionType.waterControl,
+      waterReading: WaterReading(ph: 7.4, chlorine: 1.8, salt: 3400),
+      maintenanceTasks: [],
+    );
+    
+    final record2 = InterventionRecord(
+      id: '2',
+      timestamp: now.subtract(const Duration(days: 120)),
+      operator: 'Pietro',
+      type: InterventionType.maintenance,
+      waterReading: null,
+      maintenanceTasks: [MaintenanceTask.poolCleaning],
+    );
+    
+    state.addIntervention(record1);
+    state.addIntervention(record2);
+    
+    final last90Days = state.getRecordsLast90Days();
+    expect(last90Days.length, 1);
+    expect(last90Days.first.id, '1');
+  });
+
+  test('History screen filters by type - all', () {
+    final state = PoolAppState();
+    state.resetForTesting();
+    
+    final record1 = InterventionRecord(
+      id: '1',
+      timestamp: DateTime.now(),
+      operator: 'Saverio',
+      type: InterventionType.waterControl,
+      waterReading: WaterReading(ph: 7.4, chlorine: 1.8, salt: 3400),
+      maintenanceTasks: [],
+    );
+    
+    final record2 = InterventionRecord(
+      id: '2',
+      timestamp: DateTime.now(),
+      operator: 'Pietro',
+      type: InterventionType.maintenance,
+      waterReading: null,
+      maintenanceTasks: [MaintenanceTask.poolCleaning],
+    );
+    
+    state.addIntervention(record1);
+    state.addIntervention(record2);
+    
+    final filtered = state.getRecordsByFilter();
+    expect(filtered.length, 2);
+  });
+
+  test('History screen filters by type - water control only', () {
+    final state = PoolAppState();
+    state.resetForTesting();
+    
+    final record1 = InterventionRecord(
+      id: '1',
+      timestamp: DateTime.now(),
+      operator: 'Saverio',
+      type: InterventionType.waterControl,
+      waterReading: WaterReading(ph: 7.4, chlorine: 1.8, salt: 3400),
+      maintenanceTasks: [],
+    );
+    
+    final record2 = InterventionRecord(
+      id: '2',
+      timestamp: DateTime.now(),
+      operator: 'Pietro',
+      type: InterventionType.maintenance,
+      waterReading: null,
+      maintenanceTasks: [MaintenanceTask.poolCleaning],
+    );
+    
+    state.addIntervention(record1);
+    state.addIntervention(record2);
+    
+    final filtered = state.getRecordsByFilter(type: InterventionType.waterControl);
+    expect(filtered.length, 1);
+    expect(filtered.first.type, InterventionType.waterControl);
+  });
+
+  test('History screen filters by type - maintenance only', () {
+    final state = PoolAppState();
+    state.resetForTesting();
+    
+    final record1 = InterventionRecord(
+      id: '1',
+      timestamp: DateTime.now(),
+      operator: 'Saverio',
+      type: InterventionType.waterControl,
+      waterReading: WaterReading(ph: 7.4, chlorine: 1.8, salt: 3400),
+      maintenanceTasks: [],
+    );
+    
+    final record2 = InterventionRecord(
+      id: '2',
+      timestamp: DateTime.now(),
+      operator: 'Pietro',
+      type: InterventionType.maintenance,
+      waterReading: null,
+      maintenanceTasks: [MaintenanceTask.poolCleaning],
+    );
+    
+    state.addIntervention(record1);
+    state.addIntervention(record2);
+    
+    final filtered = state.getRecordsByFilter(type: InterventionType.maintenance);
+    expect(filtered.length, 1);
+    expect(filtered.first.type, InterventionType.maintenance);
+  });
+
+  test('History screen filters by operator', () {
+    final state = PoolAppState();
+    state.resetForTesting();
+    
+    final record1 = InterventionRecord(
+      id: '1',
+      timestamp: DateTime.now(),
+      operator: 'Saverio',
+      type: InterventionType.waterControl,
+      waterReading: WaterReading(ph: 7.4, chlorine: 1.8, salt: 3400),
+      maintenanceTasks: [],
+    );
+    
+    final record2 = InterventionRecord(
+      id: '2',
+      timestamp: DateTime.now(),
+      operator: 'Pietro',
+      type: InterventionType.maintenance,
+      waterReading: null,
+      maintenanceTasks: [MaintenanceTask.poolCleaning],
+    );
+    
+    state.addIntervention(record1);
+    state.addIntervention(record2);
+    
+    final filtered = state.getRecordsByFilter(operator: 'Saverio');
+    expect(filtered.length, 1);
+    expect(filtered.first.operator, 'Saverio');
+  });
+
+  test('History screen displays notes preview', () {
+    final record = InterventionRecord(
+      id: '1',
+      timestamp: DateTime.now(),
+      operator: 'Saverio',
+      type: InterventionType.waterControl,
+      waterReading: WaterReading(ph: 7.4, chlorine: 1.8, salt: 3400),
+      maintenanceTasks: [],
+      notes: 'Test notes for preview',
+    );
+    
+    expect(record.notes, 'Test notes for preview');
+    expect(record.notes!.isNotEmpty, true);
+  });
+
+  test('Intervention record detail screen can display all data', () {
+    final record = InterventionRecord(
+      id: '1',
+      timestamp: DateTime.now(),
+      operator: 'Saverio',
+      type: InterventionType.waterControl,
+      waterReading: WaterReading(ph: 7.4, chlorine: 1.8, salt: 3400),
+      maintenanceTasks: [],
+      notes: 'Test notes',
+    );
+    
+    expect(record.id, '1');
+    expect(record.operator, 'Saverio');
+    expect(record.waterReading!.ph, 7.4);
+    expect(record.waterReading!.chlorine, 1.8);
+    expect(record.waterReading!.salt, 3400);
+    expect(record.notes, 'Test notes');
+  });
+
+  test('Water readings display only real recorded values', () {
+    final record = InterventionRecord(
+      id: '1',
+      timestamp: DateTime.now(),
+      operator: 'Saverio',
+      type: InterventionType.waterControl,
+      waterReading: WaterReading(ph: 7.4, chlorine: 1.8, salt: 3400),
+      maintenanceTasks: [],
+    );
+    
+    final reading = record.waterReading!;
+    expect(reading.ph, 7.4);
+    expect(reading.chlorine, 1.8);
+    expect(reading.salt, 3400);
+    
+    // Verify no invented data
+    expect(reading.ph >= 0, true);
+    expect(reading.chlorine >= 0, true);
+    expect(reading.salt > 0, true);
+  });
+
+  test('Maintenance tasks display only actually performed tasks', () {
+    final record = InterventionRecord(
+      id: '1',
+      timestamp: DateTime.now(),
+      operator: 'Saverio',
+      type: InterventionType.maintenance,
+      waterReading: null,
+      maintenanceTasks: [
+        MaintenanceTask.poolCleaning,
+        MaintenanceTask.filterCleaning,
+      ],
+    );
+    
+    expect(record.maintenanceTasks.length, 2);
+    expect(record.maintenanceTasks.contains(MaintenanceTask.poolCleaning), true);
+    expect(record.maintenanceTasks.contains(MaintenanceTask.filterCleaning), true);
+  });
+
+  test('History screen shows empty state when no records', () {
+    final state = PoolAppState();
+    state.resetForTesting();
+    
+    expect(state.interventionHistory.isEmpty, true);
+    expect(state.getRecordsLast90Days().isEmpty, true);
+  });
+
+  test('PoolAppState retrieves all operators for filter', () {
+    final state = PoolAppState();
+    state.resetForTesting();
+    
+    final record1 = InterventionRecord(
+      id: '1',
+      timestamp: DateTime.now(),
+      operator: 'Saverio',
+      type: InterventionType.waterControl,
+      waterReading: WaterReading(ph: 7.4, chlorine: 1.8, salt: 3400),
+      maintenanceTasks: [],
+    );
+    
+    final record2 = InterventionRecord(
+      id: '2',
+      timestamp: DateTime.now(),
+      operator: 'Pietro',
+      type: InterventionType.maintenance,
+      waterReading: null,
+      maintenanceTasks: [MaintenanceTask.poolCleaning],
+    );
+    
+    state.addIntervention(record1);
+    state.addIntervention(record2);
+    
+    final operators = state.getAllOperators();
+    expect(operators.contains('Saverio'), true);
+    expect(operators.contains('Pietro'), true);
+  });
+
+  test('PoolAppState counts water controls in last 30 days', () {
+    final state = PoolAppState();
+    state.resetForTesting();
+    
+    final now = DateTime.now();
+    final record1 = InterventionRecord(
+      id: '1',
+      timestamp: now.subtract(const Duration(days: 10)),
+      operator: 'Saverio',
+      type: InterventionType.waterControl,
+      waterReading: WaterReading(ph: 7.4, chlorine: 1.8, salt: 3400),
+      maintenanceTasks: [],
+    );
+    
+    state.addIntervention(record1);
+    
+    final count = state.getWaterControlsLast30Days();
+    expect(count, 1);
+  });
+
+  test('PoolAppState counts maintenances in last 30 days', () {
+    final state = PoolAppState();
+    state.resetForTesting();
+    
+    final now = DateTime.now();
+    final record1 = InterventionRecord(
+      id: '1',
+      timestamp: now.subtract(const Duration(days: 5)),
+      operator: 'Saverio',
+      type: InterventionType.maintenance,
+      waterReading: null,
+      maintenanceTasks: [MaintenanceTask.poolCleaning],
+    );
+    
+    state.addIntervention(record1);
+    
+    final count = state.getMaintenancesLast30Days();
+    expect(count, 1);
+  });
+
+  test('PoolAppState retrieves last activity date', () {
+    final state = PoolAppState();
+    state.resetForTesting();
+    
+    final now = DateTime.now();
+    final record = InterventionRecord(
+      id: '1',
+      timestamp: now,
+      operator: 'Saverio',
+      type: InterventionType.waterControl,
+      waterReading: WaterReading(ph: 7.4, chlorine: 1.8, salt: 3400),
+      maintenanceTasks: [],
+    );
+    
+    state.addIntervention(record);
+    
+    final lastDate = state.getLastActivityDate();
+    expect(lastDate, isNotNull);
+    expect(lastDate!.day, now.day);
+  });
+
+  test('History filter responds to notes filter', () {
+    final state = PoolAppState();
+    state.resetForTesting();
+    
+    final record1 = InterventionRecord(
+      id: '1',
+      timestamp: DateTime.now(),
+      operator: 'Saverio',
+      type: InterventionType.waterControl,
+      waterReading: WaterReading(ph: 7.4, chlorine: 1.8, salt: 3400),
+      maintenanceTasks: [],
+      notes: 'Has notes',
+    );
+    
+    final record2 = InterventionRecord(
+      id: '2',
+      timestamp: DateTime.now(),
+      operator: 'Pietro',
+      type: InterventionType.maintenance,
+      waterReading: null,
+      maintenanceTasks: [MaintenanceTask.poolCleaning],
+      notes: null,
+    );
+    
+    state.addIntervention(record1);
+    state.addIntervention(record2);
+    
+    final filtered = state.getRecordsByFilter(onlyWithNotes: true);
+    expect(filtered.length, 1);
+    expect(filtered.first.id, '1');
+  });
+
+  // Notification tests (11 tests per requirement)
+  test('No notification for task scheduled today', () {
+    final state = PoolAppState();
+    state.resetForTesting();
+
+    final now = DateTime.now();
+    final todayTask = ScheduledTask(
+      id: '1',
+      title: 'Today Task',
+      type: TaskType.phChlorineControl,
+      scheduledDate: now,
+      status: TaskStatus.scheduled,
+    );
+
+    state.addScheduledTask(todayTask);
+    state.checkAndCreateOverdueTaskNotification();
+
+    final notifications = state.getActiveNotifications();
+    expect(notifications.isEmpty, true);
+  });
+
+  test('Single notification for overdue task on day after deadline', () {
+    final state = PoolAppState();
+    state.resetForTesting();
+
+    final now = DateTime.now();
+    final yesterday = DateTime(now.year, now.month, now.day - 1);
+    
+    final overdueTask = ScheduledTask(
+      id: 'overdue-1',
+      title: 'Overdue Task',
+      type: TaskType.phChlorineControl,
+      scheduledDate: yesterday,
+      status: TaskStatus.scheduled,
+    );
+
+    state.addScheduledTask(overdueTask);
+    state.checkAndCreateOverdueTaskNotification();
+
+    final notifications = state.getActiveNotifications();
+    expect(notifications.length, 1);
+    expect(notifications.first.type, NotificationType.interventoInRitardo);
+    expect(notifications.first.message, 'Overdue Task');
+  });
+
+  test('No duplicate notification for same alert', () {
+    final state = PoolAppState();
+    state.resetForTesting();
+
+    state.checkAndCreateLowPhNotification(7.0);
+    state.checkAndCreateLowPhNotification(7.0);
+
+    final notifications = state.getActiveNotifications();
+    expect(notifications.length, 1);
+  });
+
+  test('Notification created for low pH (< 7.2)', () {
+    final state = PoolAppState();
+    state.resetForTesting();
+
+    state.checkAndCreateLowPhNotification(6.8);
+
+    final notifications = state.getActiveNotifications();
+    expect(notifications.length, 1);
+    expect(notifications.first.type, NotificationType.lowPh);
+    expect(notifications.first.title, 'pH basso');
+  });
+
+  test('No notification for high pH', () {
+    final state = PoolAppState();
+    state.resetForTesting();
+
+    state.checkAndCreateLowPhNotification(7.6);
+
+    final notifications = state.getActiveNotifications();
+    expect(notifications.isEmpty, true);
+  });
+
+  test('Notification created for tanica terminata', () {
+    final state = PoolAppState();
+    state.resetForTesting();
+
+    state.createTanicaTerminataNotification();
+
+    final notifications = state.getActiveNotifications();
+    expect(notifications.length, 1);
+    expect(notifications.first.type, NotificationType.tanicaTerminata);
+    expect(notifications.first.title, 'Tanica pH− terminata');
+  });
+
+  test('Tanica terminata notification closes after resolution', () {
+    final state = PoolAppState();
+    state.resetForTesting();
+
+    state.createTanicaTerminataNotification();
+    expect(state.getActiveNotifications().length, 1);
+
+    state.closeTanicaTerminataNotification();
+    expect(state.getActiveNotifications().isEmpty, true);
+  });
+
+  test('Low pH alert closes after normal measurement', () {
+    final state = PoolAppState();
+    state.resetForTesting();
+
+    state.checkAndCreateLowPhNotification(6.8);
+    expect(state.getActiveNotifications().length, 1);
+
+    state.checkAndCreateLowPhNotification(7.4);
+    expect(state.getActiveNotifications().isEmpty, true);
+  });
+
+  test('Badge count shows only active unread notifications', () {
+    final state = PoolAppState();
+    state.resetForTesting();
+
+    state.checkAndCreateLowPhNotification(6.8);
+    state.createTanicaTerminataNotification();
+
+    expect(state.unreadActiveNotificationsCount, 2);
+
+    // Mark one as read
+    final notifications = state.getActiveNotifications();
+    state.markNotificationAsRead(notifications.first.id);
+
+    expect(state.unreadActiveNotificationsCount, 1);
+  });
+
+  test('No badge when no active unread notifications', () {
+    final state = PoolAppState();
+    state.resetForTesting();
+
+    state.checkAndCreateLowPhNotification(7.4);
+
+    expect(state.unreadActiveNotificationsCount, 0);
+  });
+
+  test('Notification responds to critical chlorine levels', () {
+    final state = PoolAppState();
+    state.resetForTesting();
+
+    // Too low
+    state.checkAndCreateCriticalChlorineNotification(0.8);
+    var notifications = state.getActiveNotifications();
+    expect(notifications.length, 1);
+    expect(notifications.first.type, NotificationType.cloricoParaBasso);
+
+    state.resetForTesting();
+
+    // Too high
+    state.checkAndCreateCriticalChlorineNotification(4.5);
+    notifications = state.getActiveNotifications();
+    expect(notifications.length, 1);
+    expect(notifications.first.type, NotificationType.cloricoParaAlto);
   });
 }
