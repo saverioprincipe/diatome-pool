@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../models/scheduled_task.dart';
 import '../state/pool_app_state.dart';
 import '../theme/app_theme.dart';
 import '../widgets/month_calendar.dart';
@@ -8,14 +7,7 @@ import 'scheduled_task_detail_screen.dart';
 import 'schedule_task_screen.dart';
 
 class CalendarScreen extends StatefulWidget {
-  final ScheduledTask? taskToOpen;
-  final Function()? onTaskOpened;
-
-  const CalendarScreen({
-    super.key,
-    this.taskToOpen,
-    this.onTaskOpened,
-  });
+  const CalendarScreen({super.key});
 
   @override
   State<CalendarScreen> createState() => _CalendarScreenState();
@@ -28,43 +20,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
   @override
   void initState() {
     super.initState();
-    if (widget.taskToOpen != null) {
-      _selectedDate = DateTime(
-        widget.taskToOpen!.scheduledDate.year,
-        widget.taskToOpen!.scheduledDate.month,
-        widget.taskToOpen!.scheduledDate.day,
-      );
-      _displayMonth = DateTime(_selectedDate.year, _selectedDate.month, 1);
-    } else {
-      _selectedDate = DateTime.now();
-      _displayMonth = DateTime(_selectedDate.year, _selectedDate.month, 1);
-    }
-  }
-
-  @override
-  void didUpdateWidget(CalendarScreen oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (widget.taskToOpen != null && widget.taskToOpen != oldWidget.taskToOpen) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) {
-          setState(() {
-            _selectedDate = DateTime(
-              widget.taskToOpen!.scheduledDate.year,
-              widget.taskToOpen!.scheduledDate.month,
-              widget.taskToOpen!.scheduledDate.day,
-            );
-            _displayMonth = DateTime(_selectedDate.year, _selectedDate.month, 1);
-          });
-          // Open the detail screen after a frame
-          Future.delayed(const Duration(milliseconds: 100), () {
-            if (mounted) {
-              _openTaskDetail();
-            }
-          });
-          widget.onTaskOpened?.call();
-        }
-      });
-    }
+    _selectedDate = DateTime.now();
+    _displayMonth = DateTime(_selectedDate.year, _selectedDate.month, 1);
   }
 
   @override
@@ -147,8 +104,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
                                           MaterialPageRoute(
                                             builder: (_) =>
                                                 ScheduledTaskDetailScreen(
-                                              task: task,
-                                            ),
+                                                  scheduledTaskId: task.id,
+                                                ),
                                           ),
                                         ).then((_) {
                                           setState(() {});
@@ -215,7 +172,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
               borderRadius: BorderRadius.circular(10),
               border: Border.all(color: AppColors.border, width: 1),
             ),
-            child: Center(
+            child: const Center(
               child: Icon(
                 Icons.chevron_left,
                 color: AppColors.navy,
@@ -245,7 +202,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
               borderRadius: BorderRadius.circular(10),
               border: Border.all(color: AppColors.border, width: 1),
             ),
-            child: Center(
+            child: const Center(
               child: Icon(
                 Icons.chevron_right,
                 color: AppColors.navy,
@@ -261,10 +218,10 @@ class _CalendarScreenState extends State<CalendarScreen> {
   Widget _buildScheduleButton() {
     return SizedBox(
       width: double.infinity,
-      height: 64,
+      height: 60,
       child: Container(
         decoration: BoxDecoration(
-          gradient: LinearGradient(
+          gradient: const LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [AppColors.sky, AppColors.blue],
@@ -305,23 +262,6 @@ class _CalendarScreenState extends State<CalendarScreen> {
         ),
       ),
     );
-  }
-
-  void _openTaskDetail() {
-    if (widget.taskToOpen != null) {
-      Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (_) => ScheduledTaskDetailScreen(
-            task: widget.taskToOpen!,
-          ),
-        ),
-      ).then((_) {
-        if (mounted) {
-          setState(() {});
-        }
-      });
-    }
   }
 
   String _getMonthName(int month) {

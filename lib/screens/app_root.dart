@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../models/scheduled_task.dart';
 import 'home_screen.dart';
 import 'history_screen.dart';
 import 'calendar_screen.dart';
@@ -14,7 +13,6 @@ class AppRoot extends StatefulWidget {
 
 class _AppRootState extends State<AppRoot> {
   int _currentIndex = 0;
-  ScheduledTask? _taskToOpen;
 
   late final List<Widget> _screens;
 
@@ -22,14 +20,8 @@ class _AppRootState extends State<AppRoot> {
   void initState() {
     super.initState();
     _screens = [
-      HomeScreen(
-        onNavigate: _navigate,
-        onOpenScheduledTask: _openScheduledTaskInCalendar,
-      ),
-      CalendarScreen(
-        taskToOpen: _taskToOpen,
-        onTaskOpened: _clearTaskToOpen,
-      ),
+      HomeScreen(onNavigate: _navigate),
+      const CalendarScreen(),
       const HistoryScreen(),
     ];
   }
@@ -37,19 +29,6 @@ class _AppRootState extends State<AppRoot> {
   void _navigate(int index) {
     setState(() {
       _currentIndex = index;
-    });
-  }
-
-  void _openScheduledTaskInCalendar(ScheduledTask task) {
-    setState(() {
-      _taskToOpen = task;
-      _currentIndex = 1;
-    });
-  }
-
-  void _clearTaskToOpen() {
-    setState(() {
-      _taskToOpen = null;
     });
   }
 

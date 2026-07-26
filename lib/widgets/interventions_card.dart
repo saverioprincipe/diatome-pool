@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
 
-import '../models/scheduled_task.dart';
 import '../state/pool_app_state.dart';
 import '../theme/app_theme.dart';
+import '../screens/scheduled_task_detail_screen.dart';
 
 class InterventionsCard extends StatelessWidget {
-  final Function(ScheduledTask)? onTaskTap;
-
-  const InterventionsCard({super.key, this.onTaskTap});
+  const InterventionsCard({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -93,7 +91,6 @@ class InterventionsCard extends StatelessWidget {
                     children: [
                       _TaskRow(
                         task: task,
-                        onTap: () => onTaskTap?.call(task),
                       ),
                       if (index != upcomingTasks.length - 1)
                         const Divider(
@@ -115,11 +112,9 @@ class InterventionsCard extends StatelessWidget {
 class _TaskRow extends StatelessWidget {
   const _TaskRow({
     required this.task,
-    required this.onTap,
   });
 
   final dynamic task;
-  final VoidCallback onTap;
 
   String _getTimeUntilText(DateTime scheduledDate) {
     final now = DateTime.now();
@@ -175,11 +170,29 @@ class _TaskRow extends StatelessWidget {
       label: 'Apri dettaglio ${task.title}',
       button: true,
       enabled: true,
-      onTap: onTap,
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => ScheduledTaskDetailScreen(
+              scheduledTaskId: task.id,
+            ),
+          ),
+        );
+      },
       child: Material(
         color: Colors.transparent,
         child: InkWell(
-          onTap: onTap,
+          onTap: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => ScheduledTaskDetailScreen(
+                  scheduledTaskId: task.id,
+                ),
+              ),
+            );
+          },
           borderRadius: BorderRadius.circular(16),
           child: Padding(
             padding: const EdgeInsets.fromLTRB(11, 9, 10, 9),

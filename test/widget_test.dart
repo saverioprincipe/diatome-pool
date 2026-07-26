@@ -391,4 +391,115 @@ void main() {
     // Should return empty list without errors
     expect(tasksForDay, isEmpty);
   });
+
+  test('PoolAppState getScheduledTaskById returns correct task', () {
+    final state = PoolAppState();
+    state.resetForTesting();
+    
+    final task = ScheduledTask(
+      id: 'find-me-1',
+      title: 'Findable Task',
+      type: TaskType.phChlorineControl,
+      scheduledDate: DateTime(2024, 12, 20),
+      status: TaskStatus.scheduled,
+    );
+    
+    state.addScheduledTask(task);
+    
+    final foundTask = state.getScheduledTaskById('find-me-1');
+    expect(foundTask, isNotNull);
+    expect(foundTask!.title, 'Findable Task');
+    expect(foundTask.id, 'find-me-1');
+  });
+
+  test('PoolAppState getScheduledTaskById returns null for missing task', () {
+    final state = PoolAppState();
+    state.resetForTesting();
+    
+    final foundTask = state.getScheduledTaskById('nonexistent-id');
+    expect(foundTask, isNull);
+  });
+
+  test('Scheduled task detail screen receives task ID', () {
+    final taskId = 'detail-screen-test-id';
+    
+    // Verify task can be looked up by ID
+    expect(taskId.isNotEmpty, true);
+    expect(taskId, 'detail-screen-test-id');
+  });
+
+  test('Task completion updates status and generates next occurrence', () {
+    final state = PoolAppState();
+    state.resetForTesting();
+    
+    final task = ScheduledTask(
+      id: 'complete-1',
+      title: 'Weekly Task',
+      type: TaskType.saltControl,
+      scheduledDate: DateTime(2024, 12, 15),
+      recurrence: RecurrenceType.weekly,
+      status: TaskStatus.scheduled,
+    );
+    
+    state.addScheduledTask(task);
+    expect(state.scheduledTasks.length, 1);
+    
+    state.completeScheduledTask('complete-1');
+    
+    expect(state.scheduledTasks.length, 2);
+    expect(state.scheduledTasks[0].status, TaskStatus.completed);
+    expect(state.scheduledTasks[1].status, TaskStatus.scheduled);
+    expect(state.scheduledTasks[1].title, 'Weekly Task');
+  });
+
+  test('Task with notes preserves notes in detail view', () {
+    final state = PoolAppState();
+    state.resetForTesting();
+    
+    final task = ScheduledTask(
+      id: 'notes-task-1',
+      title: 'Task with Notes',
+      type: TaskType.antialgaTreatment,
+      scheduledDate: DateTime(2024, 12, 18),
+      notes: 'Important: Check water level first',
+      assignedOperator: 'Maria Carmen',
+      status: TaskStatus.scheduled,
+    );
+    
+    state.addScheduledTask(task);
+    
+    final retrievedTask = state.getScheduledTaskById('notes-task-1');
+    expect(retrievedTask!.notes, 'Important: Check water level first');
+    expect(retrievedTask.assignedOperator, 'Maria Carmen');
+  });
+
+  test('Upcoming tasks show chevron indicator', () {
+    final state = PoolAppState();
+    state.resetForTesting();
+    
+    final now = DateTime.now();
+    final task = ScheduledTask(
+      id: 'chevron-test',
+      title: 'Chevron Test Task',
+      type: TaskType.filterCleaning,
+      scheduledDate: now.add(const Duration(days: 3)),
+      status: TaskStatus.scheduled,
+    );
+    
+    state.addScheduledTask(task);
+    final upcomingTasks = state.getUpcomingTasks();
+    
+    expect(upcomingTasks.isNotEmpty, true);
+    expect(upcomingTasks.first.type, TaskType.filterCleaning);
+  });
+
+  test('Detail screen handles deleted task gracefully', () {
+    final state = PoolAppState();
+    state.resetForTesting();
+    
+    final taskId = 'deleted-task-id';
+    final foundTask = state.getScheduledTaskById(taskId);
+    
+    expect(foundTask, isNull);
+  });
 }

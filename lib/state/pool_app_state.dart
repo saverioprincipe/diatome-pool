@@ -73,6 +73,15 @@ class PoolAppState extends ChangeNotifier {
         task.scheduledDate.day == date.day);
   }
 
+  // Get a scheduled task by ID
+  ScheduledTask? getScheduledTaskById(String taskId) {
+    try {
+      return _scheduledTasks.firstWhere((task) => task.id == taskId);
+    } catch (e) {
+      return null;
+    }
+  }
+
   // Methods
   void updatePoolStatus(double ph, double chlorine, int salt) {
     _currentPh = ph;

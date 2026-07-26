@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../models/scheduled_task.dart';
 import '../state/pool_app_state.dart';
 import '../theme/app_theme.dart';
 import '../widgets/hero_header.dart';
@@ -10,12 +9,10 @@ import '../widgets/status_card.dart';
 
 class HomeScreen extends StatefulWidget {
   final Function(int)? onNavigate;
-  final Function(ScheduledTask)? onOpenScheduledTask;
 
   const HomeScreen({
     super.key,
     this.onNavigate,
-    this.onOpenScheduledTask,
   });
 
   @override
@@ -34,10 +31,6 @@ class _HomeScreenState extends State<HomeScreen> {
 
   void _refresh() {
     setState(() {});
-  }
-
-  void _handleTaskTap(ScheduledTask task) {
-    widget.onOpenScheduledTask?.call(task);
   }
 
   @override
@@ -73,9 +66,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         lastUpdateTime: _state.lastUpdateTime,
                       ),
                       const SizedBox(height: 20),
-                      InterventionsCard(
-                        onTaskTap: _handleTaskTap,
-                      ),
+                      const InterventionsCard(),
                       const SizedBox(height: 20),
                       const PrimaryActionButton(),
                     ],
