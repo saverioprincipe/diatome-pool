@@ -20,16 +20,16 @@ class FloatingBottomNavigation extends StatelessWidget {
       child: Container(
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(28),
+          borderRadius: BorderRadius.circular(20),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.1),
-              blurRadius: 24,
-              offset: const Offset(0, 8),
+              color: Colors.black.withValues(alpha: 0.08),
+              blurRadius: 16,
+              offset: const Offset(0, 4),
             ),
           ],
         ),
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
@@ -45,42 +45,17 @@ class FloatingBottomNavigation extends StatelessWidget {
               isActive: currentIndex == 1,
               onTap: () => onTap(1),
             ),
-            // Central + button
-            GestureDetector(
-              onTap: () => onTap(2),
-              child: Container(
-                width: 56,
-                height: 56,
-                margin: const EdgeInsets.only(bottom: 12),
-                decoration: BoxDecoration(
-                  color: AppTheme.aqua,
-                  shape: BoxShape.circle,
-                  boxShadow: [
-                    BoxShadow(
-                      color: AppTheme.aqua.withValues(alpha: 0.3),
-                      blurRadius: 12,
-                      offset: const Offset(0, 4),
-                    ),
-                  ],
-                ),
-                child: const Icon(
-                  Icons.add,
-                  color: Colors.white,
-                  size: 28,
-                ),
-              ),
-            ),
             _NavItem(
               icon: Icons.history_outlined,
               label: 'Storico',
-              isActive: currentIndex == 3,
-              onTap: () => onTap(3),
+              isActive: currentIndex == 2,
+              onTap: () => onTap(2),
             ),
             _NavItem(
               icon: Icons.help_outline,
               label: 'Guida',
-              isActive: currentIndex == 4,
-              onTap: () => onTap(4),
+              isActive: currentIndex == 3,
+              onTap: () => onTap(3),
             ),
           ],
         ),

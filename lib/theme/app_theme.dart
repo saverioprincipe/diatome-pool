@@ -1,71 +1,46 @@
 import 'package:flutter/material.dart';
 
-class AppTheme {
-  // Colors
-  static const Color background = Color(0xFFF5F8F7); // Grigio chiarissimo caldo
-  static const Color dark = Color(0xFF18363B); // Blu petrolio
-  static const Color aqua = Color(0xFF72BEC1); // Acqua
-  static const Color accentGreen = Color(0xFF5FA599); // Verde acqua
-  static const Color lightGray = Color(0xFFEEF1F0); // Grigio chiarissimo per card
-  static const Color textSecondary = Color(0xFF708387); // Grigio per testi secondari
-  static const Color success = Color(0xFF6BA587); // Verde per stato OK
+abstract final class AppColors {
+  static const navy = Color(0xFF071A46);
+  static const blue = Color(0xFF1264D9);
+  static const sky = Color(0xFF65BDF5);
+  static const cyan = Color(0xFF31AEEA);
+  static const background = Color(0xFFF5F8FC);
+  static const success = Color(0xFF20B96B);
+  static const secondary = Color(0xFF7886A2);
+  static const border = Color(0xFFE5ECF4);
+  static const softBlue = Color(0xFFEAF3FF);
+  static const softGreen = Color(0xFFEAF8F0);
+}
 
-  static ThemeData lightTheme() {
+abstract final class AppTheme {
+  static ThemeData get light {
     return ThemeData(
       useMaterial3: true,
-      scaffoldBackgroundColor: background,
+      scaffoldBackgroundColor: AppColors.background,
       colorScheme: ColorScheme.fromSeed(
-        seedColor: aqua,
+        seedColor: AppColors.blue,
         brightness: Brightness.light,
       ),
-      fontFamily: 'Arial',
       textTheme: const TextTheme(
-        displayLarge: TextStyle(
-          color: dark,
-          fontSize: 32,
-          fontWeight: FontWeight.w700,
-          letterSpacing: 1.5, // Spaziatura elegante per il brand
-        ),
-        headlineLarge: TextStyle(
-          color: dark,
-          fontSize: 28,
-          fontWeight: FontWeight.w700,
-          letterSpacing: -0.5,
-        ),
-        headlineMedium: TextStyle(
-          color: dark,
-          fontSize: 24,
-          fontWeight: FontWeight.w600,
-        ),
         headlineSmall: TextStyle(
-          color: dark,
-          fontSize: 18,
-          fontWeight: FontWeight.w600,
+          color: AppColors.navy,
+          fontSize: 22,
+          fontWeight: FontWeight.w700,
+          letterSpacing: -0.35,
         ),
         titleLarge: TextStyle(
-          color: dark,
-          fontSize: 16,
-          fontWeight: FontWeight.w600,
+          color: AppColors.navy,
+          fontSize: 18,
+          fontWeight: FontWeight.w700,
         ),
         bodyLarge: TextStyle(
-          color: dark,
+          color: AppColors.navy,
           fontSize: 16,
-          fontWeight: FontWeight.w400,
         ),
         bodyMedium: TextStyle(
-          color: textSecondary,
+          color: AppColors.secondary,
           fontSize: 14,
-          fontWeight: FontWeight.w400,
-        ),
-        bodySmall: TextStyle(
-          color: textSecondary,
-          fontSize: 12,
-          fontWeight: FontWeight.w400,
-        ),
-        labelLarge: TextStyle(
-          color: dark,
-          fontSize: 14,
-          fontWeight: FontWeight.w600,
         ),
       ),
     );

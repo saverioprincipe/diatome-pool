@@ -16,7 +16,6 @@ class _MainShellState extends State<MainShell> {
   final List<Widget> _screens = [
     const HomeScreen(),
     const PlaceholderScreen(title: 'Calendario'),
-    const PlaceholderScreen(title: 'Nuova voce'),
     const PlaceholderScreen(title: 'Storico'),
     const PlaceholderScreen(title: 'Guida'),
   ];
