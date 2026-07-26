@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/intervention_record.dart';
+import '../models/scheduled_task.dart';
 
 class PoolAppState extends ChangeNotifier {
   static final PoolAppState _instance = PoolAppState._internal();
@@ -10,6 +11,16 @@ class PoolAppState extends ChangeNotifier {
 
   PoolAppState._internal();
 
+  // Test helper - resets state for testing
+  void resetForTesting() {
+    _currentPh = 7.4;
+    _currentChlorine = 1.8;
+    _currentSalt = 3400;
+    _lastUpdateTime = null;
+    _interventionHistory.clear();
+    _scheduledTasks.clear();
+  }
+
   // Current pool status
   double _currentPh = 7.4;
   double _currentChlorine = 1.8;
@@ -19,12 +30,48 @@ class PoolAppState extends ChangeNotifier {
   // History
   final List<InterventionRecord> _interventionHistory = [];
 
+  // Scheduled tasks
+  final List<ScheduledTask> _scheduledTasks = [];
+
   // Getters
   double get currentPh => _currentPh;
   double get currentChlorine => _currentChlorine;
   int get currentSalt => _currentSalt;
   DateTime? get lastUpdateTime => _lastUpdateTime;
   List<InterventionRecord> get interventionHistory => List.unmodifiable(_interventionHistory);
+  List<ScheduledTask> get scheduledTasks => List.unmodifiable(_scheduledTasks);
+
+  // Get upcoming tasks (next 4, excluding completed)
+  List<ScheduledTask> getUpcomingTasks() {
+    final now = DateTime.now();
+    final tasks = _scheduledTasks
+        .where((task) =>
+            task.status != TaskStatus.completed &&
+            task.scheduledDate.isAfter(DateTime(now.year, now.month, now.day)))
+        .toList()
+        ..sort((a, b) => a.scheduledDate.compareTo(b.scheduledDate));
+    
+    // Return max 4 tasks
+    return tasks.length > 4 ? tasks.sublist(0, 4) : tasks;
+  }
+
+  // Get tasks for a specific day
+  List<ScheduledTask> getTasksForDate(DateTime date) {
+    return _scheduledTasks
+        .where((task) =>
+            task.scheduledDate.year == date.year &&
+            task.scheduledDate.month == date.month &&
+            task.scheduledDate.day == date.day)
+        .toList();
+  }
+
+  // Check if a date has any tasks
+  bool hasTasksForDate(DateTime date) {
+    return _scheduledTasks.any((task) =>
+        task.scheduledDate.year == date.year &&
+        task.scheduledDate.month == date.month &&
+        task.scheduledDate.day == date.day);
+  }
 
   // Methods
   void updatePoolStatus(double ph, double chlorine, int salt) {
@@ -80,6 +127,58 @@ class PoolAppState extends ChangeNotifier {
         return 'Sostituzione tanica pH−';
       case MaintenanceTask.other:
         return 'Altro';
+    }
+  }
+
+  // Scheduled tasks methods
+  void addScheduledTask(ScheduledTask task) {
+    _scheduledTasks.add(task);
+    notifyListeners();
+  }
+
+  void updateScheduledTask(ScheduledTask task) {
+    final index = _scheduledTasks.indexWhere((t) => t.id == task.id);
+    if (index != -1) {
+      _scheduledTasks[index] = task;
+      notifyListeners();
+    }
+  }
+
+  void deleteScheduledTask(String taskId) {
+    _scheduledTasks.removeWhere((t) => t.id == taskId);
+    notifyListeners();
+  }
+
+  void completeScheduledTask(String taskId) {
+    final index = _scheduledTasks.indexWhere((t) => t.id == taskId);
+    if (index != -1) {
+      final task = _scheduledTasks[index];
+      final completedTask = task.copyWith(
+        status: TaskStatus.completed,
+        completedDate: DateTime.now(),
+      );
+      _scheduledTasks[index] = completedTask;
+
+      // Generate next occurrence if recurring
+      if (task.recurrence != RecurrenceType.none) {
+        final nextDate = task.getNextOccurrenceDate();
+        if (nextDate != null) {
+          final nextTask = ScheduledTask(
+            id: DateTime.now().millisecondsSinceEpoch.toString(),
+            title: task.title,
+            type: task.type,
+            scheduledDate: nextDate,
+            recurrence: task.recurrence,
+            customDaysInterval: task.customDaysInterval,
+            assignedOperator: task.assignedOperator,
+            notes: task.notes,
+            status: TaskStatus.scheduled,
+          );
+          _scheduledTasks.add(nextTask);
+        }
+      }
+
+      notifyListeners();
     }
   }
 }

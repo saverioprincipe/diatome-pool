@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 
-// TODO: Testi e immagini definitivi saranno inseriti dopo il completamento dell'app.
+// NOTA: Testi e immagini definitivi saranno inseriti dopo il completamento dell'app.
 // Sezioni da ampliare:
 // - Come si effettua il controllo: aggiungere passaggi dettagliati con immagini
 // - Dove prelevare il campione: aggiungere diagramma della piscina e foto
@@ -95,8 +95,7 @@ class _WaterControlGuideScreenState extends State<WaterControlGuideScreen> {
                           'Mantieni il kit di test in luogo fresco e asciutto. Sostituisci i reagenti scaduti. Calibra i sensori secondo le istruzioni del produttore.',
                         ),
                         const SizedBox(height: 20),
-                        // TODO: Placeholder per future immagini guide
-                        // Sostituire con immagini reali quando disponibili
+                        // NOTA: Spazio predisposto per le future immagini delle guide
                         Container(
                           height: 120,
                           decoration: BoxDecoration(

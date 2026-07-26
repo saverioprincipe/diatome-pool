@@ -1,19 +1,19 @@
 import 'package:flutter/material.dart';
 
+import '../models/scheduled_task.dart';
+import '../state/pool_app_state.dart';
 import '../theme/app_theme.dart';
 
 class InterventionsCard extends StatelessWidget {
-  const InterventionsCard({super.key});
+  final Function(ScheduledTask)? onTaskTap;
 
-  static const _items = [
-    _Intervention(Icons.filter_alt_outlined, 'Pulizia prefiltro', 'Domani'),
-    _Intervention(Icons.delete_outline_rounded, 'Pulizia filtro', 'Tra 7 giorni'),
-    _Intervention(Icons.eco_outlined, 'Antialga', 'Tra 3 giorni'),
-    _Intervention(Icons.pool_outlined, 'Pulizia piscina', 'Tra 7 giorni'),
-  ];
+  const InterventionsCard({super.key, this.onTaskTap});
 
   @override
   Widget build(BuildContext context) {
+    final state = PoolAppState();
+    final upcomingTasks = state.getUpcomingTasks();
+
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.fromLTRB(16, 17, 16, 8),
@@ -57,102 +57,184 @@ class InterventionsCard extends StatelessWidget {
                   ),
                 ),
               ),
-              GestureDetector(
-                onTap: () {},
-                child: const Text(
-                  'Vedi calendario',
-                  style: TextStyle(
-                    color: AppColors.blue,
-                    fontSize: 12.5,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-              ),
             ],
           ),
           const SizedBox(height: 8),
-          Container(
-            decoration: BoxDecoration(
-              color: const Color(0xFFFDFEFF),
-              borderRadius: BorderRadius.circular(22),
-              border: Border.all(color: const Color(0x88E5ECF4)),
-            ),
-            child: Column(
-              children: List.generate(_items.length, (index) {
-                return Column(
-                  children: [
-                    _InterventionRow(item: _items[index]),
-                    if (index != _items.length - 1)
-                      const Divider(
-                        height: 1,
-                        indent: 54,
-                        color: AppColors.border,
+          if (upcomingTasks.isEmpty)
+            Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: const Color(0xFFFDFEFF),
+                borderRadius: BorderRadius.circular(22),
+                border: Border.all(color: const Color(0x88E5ECF4)),
+              ),
+              child: Center(
+                child: Text(
+                  'Nessun intervento programmato',
+                  style: TextStyle(
+                    color: AppColors.secondary,
+                    fontSize: 14.5,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            )
+          else
+            Container(
+              decoration: BoxDecoration(
+                color: const Color(0xFFFDFEFF),
+                borderRadius: BorderRadius.circular(22),
+                border: Border.all(color: const Color(0x88E5ECF4)),
+              ),
+              child: Column(
+                children: List.generate(upcomingTasks.length, (index) {
+                  final task = upcomingTasks[index];
+                  return Column(
+                    children: [
+                      _TaskRow(
+                        task: task,
+                        onTap: () => onTaskTap?.call(task),
                       ),
-                  ],
-                );
-              }),
+                      if (index != upcomingTasks.length - 1)
+                        const Divider(
+                          height: 1,
+                          indent: 54,
+                          color: AppColors.border,
+                        ),
+                    ],
+                  );
+                }),
+              ),
             ),
-          ),
         ],
       ),
     );
   }
 }
 
-class _InterventionRow extends StatelessWidget {
-  const _InterventionRow({required this.item});
+class _TaskRow extends StatelessWidget {
+  const _TaskRow({
+    required this.task,
+    required this.onTap,
+  });
 
-  final _Intervention item;
+  final dynamic task;
+  final VoidCallback onTap;
+
+  String _getTimeUntilText(DateTime scheduledDate) {
+    final now = DateTime.now();
+    final todayStart = DateTime(now.year, now.month, now.day);
+    final taskDate = DateTime(
+      scheduledDate.year,
+      scheduledDate.month,
+      scheduledDate.day,
+    );
+
+    if (taskDate == todayStart) {
+      return 'Oggi';
+    }
+
+    final difference = taskDate.difference(todayStart).inDays;
+    if (difference == 1) {
+      return 'Domani';
+    }
+    if (difference > 1 && difference <= 7) {
+      return 'Tra $difference giorni';
+    }
+    if (difference > 7) {
+      return 'Tra ${(difference / 7).ceil()} settimane';
+    }
+    return 'In passato';
+  }
+
+  IconData _getIconForType(dynamic type) {
+    final typeString = type.toString();
+    if (typeString.contains('phChlorineControl') || typeString.contains('saltControl')) {
+      return Icons.water_drop_outlined;
+    }
+    if (typeString.contains('antialgaTreatment')) {
+      return Icons.eco_outlined;
+    }
+    if (typeString.contains('Cleaning') || typeString.contains('poolCleaning')) {
+      if (typeString.contains('pool')) {
+        return Icons.pool_outlined;
+      }
+      return Icons.filter_alt_outlined;
+    }
+    if (typeString.contains('Tank') || typeString.contains('phTank')) {
+      return Icons.storage_outlined;
+    }
+    return Icons.list_alt_outlined;
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(11, 9, 10, 9),
-      child: Row(
-        children: [
-          Container(
-            width: 34,
-            height: 34,
-            decoration: const BoxDecoration(
-              color: AppColors.softBlue,
-              shape: BoxShape.circle,
+    final timeUntilText = _getTimeUntilText(task.scheduledDate);
+
+    return Semantics(
+      label: 'Apri dettaglio ${task.title}',
+      button: true,
+      enabled: true,
+      onTap: onTap,
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(16),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(11, 9, 10, 9),
+            child: Row(
+              children: [
+                Container(
+                  width: 34,
+                  height: 34,
+                  decoration: const BoxDecoration(
+                    color: AppColors.softBlue,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(
+                    _getIconForType(task.type),
+                    color: AppColors.blue,
+                    size: 18,
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    task.title,
+                    style: const TextStyle(
+                      color: AppColors.navy,
+                      fontSize: 14.5,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+                Text(
+                  timeUntilText,
+                  style: const TextStyle(
+                    color: AppColors.secondary,
+                    fontSize: 12.5,
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Container(
+                  width: 28,
+                  height: 28,
+                  decoration: BoxDecoration(
+                    color: AppColors.softBlue,
+                    shape: BoxShape.circle,
+                  ),
+                  child: const Icon(
+                    Icons.chevron_right_rounded,
+                    color: AppColors.blue,
+                    size: 16,
+                  ),
+                ),
+              ],
             ),
-            child: Icon(item.icon, color: AppColors.blue, size: 18),
           ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Text(
-              item.label,
-              style: const TextStyle(
-                color: AppColors.navy,
-                fontSize: 14.5,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ),
-          Text(
-            item.when,
-            style: const TextStyle(
-              color: AppColors.secondary,
-              fontSize: 12.5,
-            ),
-          ),
-          const SizedBox(width: 4),
-          const Icon(
-            Icons.chevron_right_rounded,
-            color: AppColors.secondary,
-            size: 18,
-          ),
-        ],
+        ),
       ),
     );
   }
-}
-
-class _Intervention {
-  const _Intervention(this.icon, this.label, this.when);
-
-  final IconData icon;
-  final String label;
-  final String when;
 }

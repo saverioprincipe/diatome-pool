@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 
-// TODO: Testi e immagini definitivi saranno inseriti dopo il completamento dell'app.
+// NOTA: Testi e immagini definitivi saranno inseriti dopo il completamento dell'app.
 // Sezioni da ampliare:
 // - Pulizia filtro: aggiungere video tutorial e sequenza fotografica
 // - Pulizia skimmer: aggiungere diagramma componentistico
@@ -95,8 +95,7 @@ class _MaintenanceGuideScreenState extends State<MaintenanceGuideScreen> {
                           'Applica il trattamento antialga secondo le istruzioni. Di solito è necessario mensile. Monitora la trasparenza dell\'acqua.',
                         ),
                         const SizedBox(height: 20),
-                        // TODO: Placeholder per future immagini guide
-                        // Sostituire con immagini reali quando disponibili
+                        // NOTA: Spazio predisposto per le future immagini delle guide
                         Container(
                           height: 120,
                           decoration: BoxDecoration(
