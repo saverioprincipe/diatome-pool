@@ -116,10 +116,7 @@ class _MetricItem extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            label,
-            style: Theme.of(context).textTheme.bodySmall,
-          ),
+          Text(label, style: Theme.of(context).textTheme.bodySmall),
           const SizedBox(height: 4),
           Row(
             crossAxisAlignment: CrossAxisAlignment.baseline,
@@ -135,19 +132,16 @@ class _MetricItem extends StatelessWidget {
               ),
               if (unit != null) ...[
                 const SizedBox(width: 3),
-                Text(
-                  unit!,
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
+                Text(unit!, style: Theme.of(context).textTheme.bodySmall),
               ],
             ],
           ),
           const SizedBox(height: 6),
           Text(
             range,
-            style: Theme.of(context).textTheme.bodySmall!.copyWith(
-              fontSize: 11,
-            ),
+            style: Theme.of(
+              context,
+            ).textTheme.bodySmall!.copyWith(fontSize: 11),
           ),
         ],
       ),

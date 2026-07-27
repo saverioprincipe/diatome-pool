@@ -5,11 +5,7 @@ class HeroSection extends StatelessWidget {
   final VoidCallback? onMenuTap;
   final VoidCallback? onNotificationTap;
 
-  const HeroSection({
-    super.key,
-    this.onMenuTap,
-    this.onNotificationTap,
-  });
+  const HeroSection({super.key, this.onMenuTap, this.onNotificationTap});
 
   @override
   Widget build(BuildContext context) {
@@ -55,11 +51,7 @@ class HeroSection extends StatelessWidget {
                     onTap: onMenuTap,
                     child: Container(
                       padding: const EdgeInsets.all(8),
-                      child: Icon(
-                        Icons.menu,
-                        color: AppTheme.dark,
-                        size: 24,
-                      ),
+                      child: Icon(Icons.menu, color: AppTheme.dark, size: 24),
                     ),
                   ),
                   Text(
@@ -86,10 +78,7 @@ class HeroSection extends StatelessWidget {
         // Logo centered at bottom
         Positioned(
           bottom: 40,
-          child: Image.asset(
-            'assets/brand/diatome_logo_navy.png',
-            height: 32,
-          ),
+          child: Image.asset('assets/brand/diatome_logo_navy.png', height: 32),
         ),
       ],
     );

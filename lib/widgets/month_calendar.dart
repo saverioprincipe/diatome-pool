@@ -28,12 +28,12 @@ class MonthCalendar extends StatelessWidget {
 
     // Create grid
     final daysList = <int>[];
-    
+
     // Add empty cells for days before the month starts
     for (int i = 1; i < startingWeekday; i++) {
       daysList.add(0);
     }
-    
+
     // Add all days of the month
     for (int i = 1; i <= daysInMonth; i++) {
       daysList.add(i);
@@ -52,17 +52,19 @@ class MonthCalendar extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom']
-                .map((day) => Expanded(
-                  child: Center(
-                    child: Text(
-                      day,
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: AppColors.secondary,
-                        fontWeight: FontWeight.w600,
+                .map(
+                  (day) => Expanded(
+                    child: Center(
+                      child: Text(
+                        day,
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: AppColors.secondary,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                     ),
                   ),
-                ))
+                )
                 .toList(),
           ),
         ),
@@ -80,7 +82,8 @@ class MonthCalendar extends StatelessWidget {
             }
 
             final currentDate = DateTime(year, month, day);
-            final isSelected = selectedDate.year == year &&
+            final isSelected =
+                selectedDate.year == year &&
                 selectedDate.month == month &&
                 selectedDate.day == day;
             final hasTask = hasTasksCallback(year, month, day);

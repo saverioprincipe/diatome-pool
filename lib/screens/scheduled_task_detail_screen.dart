@@ -11,10 +11,7 @@ import 'schedule_task_screen.dart';
 class ScheduledTaskDetailScreen extends StatefulWidget {
   final String scheduledTaskId;
 
-  const ScheduledTaskDetailScreen({
-    super.key,
-    required this.scheduledTaskId,
-  });
+  const ScheduledTaskDetailScreen({super.key, required this.scheduledTaskId});
 
   @override
   State<ScheduledTaskDetailScreen> createState() =>
@@ -97,10 +94,7 @@ class _ScheduledTaskDetailScreenState extends State<ScheduledTaskDetailScreen> {
         ),
         content: Text(
           'L\'intervento "${_currentTask?.title}" verrà eliminato permanentemente.',
-          style: const TextStyle(
-            color: AppColors.secondary,
-            fontSize: 13,
-          ),
+          style: const TextStyle(color: AppColors.secondary, fontSize: 13),
         ),
         actions: [
           TextButton(
@@ -139,9 +133,7 @@ class _ScheduledTaskDetailScreenState extends State<ScheduledTaskDetailScreen> {
         backgroundColor: AppColors.background,
         body: Column(
           children: [
-            DetailHeaderWidget(
-              onBackPressed: () => Navigator.pop(context),
-            ),
+            DetailHeaderWidget(onBackPressed: () => Navigator.pop(context)),
             Expanded(
               child: Center(
                 child: Column(
@@ -173,9 +165,7 @@ class _ScheduledTaskDetailScreenState extends State<ScheduledTaskDetailScreen> {
       backgroundColor: AppColors.background,
       body: Column(
         children: [
-          DetailHeaderWidget(
-            onBackPressed: () => Navigator.pop(context),
-          ),
+          DetailHeaderWidget(onBackPressed: () => Navigator.pop(context)),
           Expanded(
             child: SingleChildScrollView(
               padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
@@ -222,10 +212,7 @@ class _ScheduledTaskDetailScreenState extends State<ScheduledTaskDetailScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: const Color(0xFFF0F4FA),
-          width: 1,
-        ),
+        border: Border.all(color: const Color(0xFFF0F4FA), width: 1),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.05),
@@ -310,10 +297,7 @@ class _ScheduledTaskDetailScreenState extends State<ScheduledTaskDetailScreen> {
                     child: Container(
                       decoration: BoxDecoration(
                         color: Colors.white,
-                        border: Border.all(
-                          color: AppColors.blue,
-                          width: 1.5,
-                        ),
+                        border: Border.all(color: AppColors.blue, width: 1.5),
                         borderRadius: BorderRadius.circular(14),
                       ),
                       child: const Center(
@@ -339,10 +323,7 @@ class _ScheduledTaskDetailScreenState extends State<ScheduledTaskDetailScreen> {
                 height: 48,
                 decoration: BoxDecoration(
                   color: Colors.white,
-                  border: Border.all(
-                    color: const Color(0xFFE5ECF4),
-                    width: 1,
-                  ),
+                  border: Border.all(color: const Color(0xFFE5ECF4), width: 1),
                   borderRadius: BorderRadius.circular(14),
                   boxShadow: [
                     BoxShadow(

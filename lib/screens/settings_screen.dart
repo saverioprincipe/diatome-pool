@@ -23,10 +23,7 @@ class SettingsScreen extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: AppColors.softBlue,
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(
-                    color: AppColors.border,
-                    width: 0.5,
-                  ),
+                  border: Border.all(color: AppColors.border, width: 0.5),
                 ),
                 child: Icon(
                   Icons.arrow_back_rounded,
@@ -70,10 +67,7 @@ class SettingsScreen extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(
-                      color: AppColors.border,
-                      width: 0.5,
-                    ),
+                    border: Border.all(color: AppColors.border, width: 0.5),
                     boxShadow: [
                       BoxShadow(
                         color: const Color(0xFF071A46).withValues(alpha: 0.06),

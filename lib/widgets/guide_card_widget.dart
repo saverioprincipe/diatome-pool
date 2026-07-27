@@ -20,16 +20,12 @@ class GuideCardWidget extends StatelessWidget {
         if (_isWaterControlTask(taskType)) {
           Navigator.push(
             context,
-            MaterialPageRoute(
-              builder: (_) => const WaterControlGuideScreen(),
-            ),
+            MaterialPageRoute(builder: (_) => const WaterControlGuideScreen()),
           );
         } else {
           Navigator.push(
             context,
-            MaterialPageRoute(
-              builder: (_) => const MaintenanceGuideScreen(),
-            ),
+            MaterialPageRoute(builder: (_) => const MaintenanceGuideScreen()),
           );
         }
       },
@@ -39,10 +35,7 @@ class GuideCardWidget extends StatelessWidget {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(20),
-          border: Border.all(
-            color: const Color(0xFFF0F4FA),
-            width: 1,
-          ),
+          border: Border.all(color: const Color(0xFFF0F4FA), width: 1),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(alpha: 0.05),
@@ -92,11 +85,7 @@ class GuideCardWidget extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 12),
-            Icon(
-              Icons.arrow_forward_rounded,
-              color: AppColors.blue,
-              size: 20,
-            ),
+            Icon(Icons.arrow_forward_rounded, color: AppColors.blue, size: 20),
           ],
         ),
       ),

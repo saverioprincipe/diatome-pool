@@ -129,10 +129,7 @@ class MetricCard extends StatelessWidget {
             child: Text(
               'Intervallo $range',
               maxLines: 1,
-              style: const TextStyle(
-                color: AppColors.secondary,
-                fontSize: 9.5,
-              ),
+              style: const TextStyle(color: AppColors.secondary, fontSize: 9.5),
             ),
           ),
         ],

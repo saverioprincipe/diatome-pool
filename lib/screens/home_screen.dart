@@ -60,7 +60,8 @@ class _HomeScreenState extends State<HomeScreen> {
                   child: HeroHeader(
                     onMenuTap: widget.onOpenMenu,
                     onNotificationsTap: widget.onOpenNotifications,
-                    unreadNotificationsCount: _state.unreadActiveNotificationsCount,
+                    unreadNotificationsCount:
+                        _state.unreadActiveNotificationsCount,
                   ),
                 ),
                 Padding(

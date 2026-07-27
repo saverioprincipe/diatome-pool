@@ -64,7 +64,10 @@ class _MaintenanceGuideScreenState extends State<MaintenanceGuideScreen> {
             ),
             Expanded(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 18,
+                  vertical: 16,
+                ),
                 child: Center(
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 440),
@@ -101,14 +104,16 @@ class _MaintenanceGuideScreenState extends State<MaintenanceGuideScreen> {
                           decoration: BoxDecoration(
                             color: Colors.white,
                             borderRadius: BorderRadius.circular(14),
-                            border: Border.all(color: AppColors.border, width: 1),
+                            border: Border.all(
+                              color: AppColors.border,
+                              width: 1,
+                            ),
                           ),
                           child: Center(
                             child: Text(
                               '📷 Spazio riservato per immagini guide',
-                              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                color: AppColors.secondary,
-                              ),
+                              style: Theme.of(context).textTheme.bodySmall
+                                  ?.copyWith(color: AppColors.secondary),
                             ),
                           ),
                         ),
@@ -124,11 +129,7 @@ class _MaintenanceGuideScreenState extends State<MaintenanceGuideScreen> {
     );
   }
 
-  Widget _buildExpandableSection(
-    int index,
-    String title,
-    String content,
-  ) {
+  Widget _buildExpandableSection(int index, String title, String content) {
     final isExpanded = _expandedSections.contains(index);
 
     return GestureDetector(
@@ -178,10 +179,7 @@ class _MaintenanceGuideScreenState extends State<MaintenanceGuideScreen> {
               ),
             ),
             if (isExpanded) ...[
-              Container(
-                height: 1,
-                color: AppColors.border,
-              ),
+              Container(height: 1, color: AppColors.border),
               Padding(
                 padding: const EdgeInsets.all(14),
                 child: Text(

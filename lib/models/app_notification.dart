@@ -6,10 +6,7 @@ enum NotificationType {
   interventoInRitardo,
 }
 
-enum NotificationPriority {
-  urgente,
-  normale,
-}
+enum NotificationPriority { urgente, normale }
 
 class AppNotification {
   final String id;
@@ -58,7 +55,8 @@ class AppNotification {
       priority: priority ?? this.priority,
       isRead: isRead ?? this.isRead,
       isActive: isActive ?? this.isActive,
-      relatedScheduledTaskId: relatedScheduledTaskId ?? this.relatedScheduledTaskId,
+      relatedScheduledTaskId:
+          relatedScheduledTaskId ?? this.relatedScheduledTaskId,
       relatedRecordId: relatedRecordId ?? this.relatedRecordId,
     );
   }

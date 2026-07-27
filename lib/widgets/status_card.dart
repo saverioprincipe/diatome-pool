@@ -21,7 +21,7 @@ class StatusCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final updateText = lastUpdateTime != null
         ? 'Ultimo aggiornamento: ${lastUpdateTime!.day}/${lastUpdateTime!.month} '
-            '${lastUpdateTime!.hour.toString().padLeft(2, '0')}:${lastUpdateTime!.minute.toString().padLeft(2, '0')}'
+              '${lastUpdateTime!.hour.toString().padLeft(2, '0')}:${lastUpdateTime!.minute.toString().padLeft(2, '0')}'
         : 'Ultimo aggiornamento: oggi, 08:30';
 
     return Container(
@@ -188,10 +188,7 @@ class _TankRow extends StatelessWidget {
                 const SizedBox(height: 2),
                 const Text(
                   'Ultimo controllo: OK',
-                  style: TextStyle(
-                    color: AppColors.secondary,
-                    fontSize: 11.5,
-                  ),
+                  style: TextStyle(color: AppColors.secondary, fontSize: 11.5),
                 ),
                 const SizedBox(height: 2),
                 GestureDetector(

@@ -13,10 +13,7 @@ class NewInterventionButton extends StatelessWidget {
       margin: const EdgeInsets.symmetric(horizontal: 16),
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [
-            AppTheme.aqua,
-            AppTheme.dark,
-          ],
+          colors: [AppTheme.aqua, AppTheme.dark],
           begin: Alignment.centerLeft,
           end: Alignment.centerRight,
         ),
@@ -45,11 +42,7 @@ class NewInterventionButton extends StatelessWidget {
                   shape: BoxShape.circle,
                 ),
                 child: Center(
-                  child: Icon(
-                    Icons.add,
-                    color: AppTheme.dark,
-                    size: 16,
-                  ),
+                  child: Icon(Icons.add, color: AppTheme.dark, size: 16),
                 ),
               ),
               const SizedBox(width: 12),

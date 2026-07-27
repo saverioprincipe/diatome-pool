@@ -44,11 +44,7 @@ class GuideAccessCard extends StatelessWidget {
                 shape: BoxShape.circle,
               ),
               child: Center(
-                child: Icon(
-                  Icons.info_outline,
-                  color: AppColors.sky,
-                  size: 20,
-                ),
+                child: Icon(Icons.info_outline, color: AppColors.sky, size: 20),
               ),
             ),
             const SizedBox(width: 12),
@@ -74,11 +70,7 @@ class GuideAccessCard extends StatelessWidget {
                 ],
               ),
             ),
-            Icon(
-              Icons.chevron_right,
-              color: AppColors.sky,
-              size: 20,
-            ),
+            Icon(Icons.chevron_right, color: AppColors.sky, size: 20),
           ],
         ),
       ),

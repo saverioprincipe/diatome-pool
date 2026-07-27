@@ -5,8 +5,11 @@ import 'calendar_screen.dart';
 import 'notifications_screen.dart';
 import 'settings_screen.dart';
 import 'guides_hub_screen.dart';
+import 'profile/user_profile_screen.dart';
 import '../widgets/app_menu_sheet.dart';
+import '../widgets/profile/logout_confirmation_sheet.dart';
 import '../state/pool_app_state.dart';
+import '../state/auth_state.dart';
 import '../theme/app_theme.dart';
 
 class AppRoot extends StatefulWidget {
@@ -21,12 +24,14 @@ class _AppRootState extends State<AppRoot> {
 
   late final List<Widget> _screens;
   late PoolAppState _state;
+  final _authState = AuthState();
 
   @override
   void initState() {
     super.initState();
     _state = PoolAppState();
     _state.addListener(_onStateChanged);
+    _authState.addListener(_onStateChanged);
     _screens = [
       HomeScreen(
         onNavigate: _navigate,
@@ -42,6 +47,7 @@ class _AppRootState extends State<AppRoot> {
   @override
   void dispose() {
     _state.removeListener(_onStateChanged);
+    _authState.removeListener(_onStateChanged);
     super.dispose();
   }
 
@@ -77,6 +83,7 @@ class _AppRootState extends State<AppRoot> {
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       builder: (context) => AppMenuSheet(
+        currentUser: _authState.currentUser,
         onSettingsTap: () {
           Navigator.push(
             context,
@@ -89,7 +96,16 @@ class _AppRootState extends State<AppRoot> {
             MaterialPageRoute(builder: (context) => const GuidesHubScreen()),
           );
         },
+        onProfileTap: _openProfile,
+        onLogoutTap: () => showLogoutConfirmation(context),
       ),
+    );
+  }
+
+  void _openProfile() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const UserProfileScreen()),
     );
   }
 

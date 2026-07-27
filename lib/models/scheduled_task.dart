@@ -10,19 +10,9 @@ enum TaskType {
   other,
 }
 
-enum RecurrenceType {
-  none,
-  weekly,
-  biweekly,
-  monthly,
-  custom,
-}
+enum RecurrenceType { none, weekly, biweekly, monthly, custom }
 
-enum TaskStatus {
-  scheduled,
-  completed,
-  overdue,
-}
+enum TaskStatus { scheduled, completed, overdue }
 
 class ScheduledTask {
   final String id;

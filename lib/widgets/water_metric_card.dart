@@ -31,10 +31,7 @@ class WaterMetricCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            label,
-            style: Theme.of(context).textTheme.bodySmall,
-          ),
+          Text(label, style: Theme.of(context).textTheme.bodySmall),
           const SizedBox(height: 4),
           Row(
             crossAxisAlignment: CrossAxisAlignment.baseline,
@@ -50,10 +47,7 @@ class WaterMetricCard extends StatelessWidget {
               ),
               if (unit != null) ...[
                 const SizedBox(width: 4),
-                Text(
-                  unit!,
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
+                Text(unit!, style: Theme.of(context).textTheme.bodySmall),
               ],
             ],
           ),

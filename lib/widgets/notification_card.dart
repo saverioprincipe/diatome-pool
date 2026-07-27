@@ -68,10 +68,7 @@ class NotificationCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(
-          color: AppColors.border,
-          width: 0.5,
-        ),
+        border: Border.all(color: AppColors.border, width: 0.5),
         boxShadow: [
           BoxShadow(
             color: AppColors.navy.withValues(alpha: 0.03),
@@ -134,7 +131,9 @@ class NotificationCard extends StatelessWidget {
                       width: 8,
                       height: 8,
                       decoration: BoxDecoration(
-                        color: notification.priority == NotificationPriority.urgente
+                        color:
+                            notification.priority ==
+                                NotificationPriority.urgente
                             ? AppColors.blue
                             : AppColors.secondary,
                         borderRadius: BorderRadius.circular(4),

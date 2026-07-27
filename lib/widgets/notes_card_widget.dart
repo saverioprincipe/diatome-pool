@@ -14,10 +14,7 @@ class NotesCardWidget extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: const Color(0xFFF0F4FA),
-          width: 1,
-        ),
+        border: Border.all(color: const Color(0xFFF0F4FA), width: 1),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.05),

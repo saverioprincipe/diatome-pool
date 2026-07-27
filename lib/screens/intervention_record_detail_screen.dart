@@ -5,10 +5,7 @@ import '../theme/app_theme.dart';
 class InterventionRecordDetailScreen extends StatelessWidget {
   final InterventionRecord record;
 
-  const InterventionRecordDetailScreen({
-    super.key,
-    required this.record,
-  });
+  const InterventionRecordDetailScreen({super.key, required this.record});
 
   String _getTaskName(MaintenanceTask task) {
     switch (task) {
@@ -66,10 +63,7 @@ class InterventionRecordDetailScreen extends StatelessWidget {
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(12),
-                        border: Border.all(
-                          color: AppColors.border,
-                          width: 0.5,
-                        ),
+                        border: Border.all(color: AppColors.border, width: 0.5),
                         boxShadow: [
                           BoxShadow(
                             color: AppColors.navy.withValues(alpha: 0.03),
@@ -88,9 +82,9 @@ class InterventionRecordDetailScreen extends StatelessWidget {
                   Text(
                     'Dettaglio intervento',
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                          color: AppColors.navy,
-                          fontWeight: FontWeight.w600,
-                        ),
+                      color: AppColors.navy,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                   const SizedBox(width: 40),
                 ],
@@ -105,14 +99,14 @@ class InterventionRecordDetailScreen extends StatelessWidget {
                 children: [
                   // Type card
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 14,
+                    ),
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(14),
-                      border: Border.all(
-                        color: AppColors.border,
-                        width: 0.5,
-                      ),
+                      border: Border.all(color: AppColors.border, width: 0.5),
                       boxShadow: [
                         BoxShadow(
                           color: AppColors.navy.withValues(alpha: 0.03),
@@ -130,10 +124,11 @@ class InterventionRecordDetailScreen extends StatelessWidget {
                               width: 48,
                               height: 48,
                               decoration: BoxDecoration(
-                                color: (isWaterControl
-                                        ? AppColors.blue
-                                        : AppColors.sky)
-                                    .withValues(alpha: 0.1),
+                                color:
+                                    (isWaterControl
+                                            ? AppColors.blue
+                                            : AppColors.sky)
+                                        .withValues(alpha: 0.1),
                                 borderRadius: BorderRadius.circular(12),
                               ),
                               child: Icon(
@@ -180,14 +175,14 @@ class InterventionRecordDetailScreen extends StatelessWidget {
 
                   // Operator info
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 12,
+                    ),
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(14),
-                      border: Border.all(
-                        color: AppColors.border,
-                        width: 0.5,
-                      ),
+                      border: Border.all(color: AppColors.border, width: 0.5),
                       boxShadow: [
                         BoxShadow(
                           color: AppColors.navy.withValues(alpha: 0.03),
@@ -305,7 +300,8 @@ class InterventionRecordDetailScreen extends StatelessWidget {
                   ],
 
                   // Maintenance tasks (if maintenance)
-                  if (!isWaterControl && record.maintenanceTasks.isNotEmpty) ...[
+                  if (!isWaterControl &&
+                      record.maintenanceTasks.isNotEmpty) ...[
                     Text(
                       'Attività effettuate',
                       style: TextStyle(
@@ -379,10 +375,7 @@ class InterventionRecordDetailScreen extends StatelessWidget {
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(14),
-                        border: Border.all(
-                          color: AppColors.border,
-                          width: 0.5,
-                        ),
+                        border: Border.all(color: AppColors.border, width: 0.5),
                         boxShadow: [
                           BoxShadow(
                             color: AppColors.navy.withValues(alpha: 0.03),
@@ -402,6 +395,29 @@ class InterventionRecordDetailScreen extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 12),
+                  ],
+
+                  // Audit: "Registrato da" — shown only when data is available
+                  if (record.createdByDisplayName != null) ...[
+                    Row(
+                      children: [
+                        const Icon(
+                          Icons.person_outline_rounded,
+                          size: 14,
+                          color: AppColors.secondary,
+                        ),
+                        const SizedBox(width: 5),
+                        Text(
+                          'Registrato da: ${record.createdByDisplayName}',
+                          style: const TextStyle(
+                            color: AppColors.secondary,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w400,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 4),
                   ],
 
                   // Empty state padding
@@ -436,10 +452,7 @@ class _WaterParameterCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(
-          color: AppColors.border,
-          width: 0.5,
-        ),
+        border: Border.all(color: AppColors.border, width: 0.5),
         boxShadow: [
           BoxShadow(
             color: AppColors.navy.withValues(alpha: 0.03),
@@ -457,11 +470,7 @@ class _WaterParameterCard extends StatelessWidget {
               color: color.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(10),
             ),
-            child: Icon(
-              Icons.info_outline_rounded,
-              color: color,
-              size: 20,
-            ),
+            child: Icon(Icons.info_outline_rounded, color: color, size: 20),
           ),
           const SizedBox(width: 12),
           Expanded(

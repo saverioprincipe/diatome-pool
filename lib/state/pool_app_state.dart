@@ -43,7 +43,8 @@ class PoolAppState extends ChangeNotifier {
   double get currentChlorine => _currentChlorine;
   int get currentSalt => _currentSalt;
   DateTime? get lastUpdateTime => _lastUpdateTime;
-  List<InterventionRecord> get interventionHistory => List.unmodifiable(_interventionHistory);
+  List<InterventionRecord> get interventionHistory =>
+      List.unmodifiable(_interventionHistory);
   List<ScheduledTask> get scheduledTasks => List.unmodifiable(_scheduledTasks);
   List<AppNotification> get notifications => List.unmodifiable(_notifications);
 
@@ -54,13 +55,18 @@ class PoolAppState extends ChangeNotifier {
   // Get upcoming tasks (next 4, excluding completed)
   List<ScheduledTask> getUpcomingTasks() {
     final now = DateTime.now();
-    final tasks = _scheduledTasks
-        .where((task) =>
-            task.status != TaskStatus.completed &&
-            task.scheduledDate.isAfter(DateTime(now.year, now.month, now.day)))
-        .toList()
-        ..sort((a, b) => a.scheduledDate.compareTo(b.scheduledDate));
-    
+    final tasks =
+        _scheduledTasks
+            .where(
+              (task) =>
+                  task.status != TaskStatus.completed &&
+                  task.scheduledDate.isAfter(
+                    DateTime(now.year, now.month, now.day),
+                  ),
+            )
+            .toList()
+          ..sort((a, b) => a.scheduledDate.compareTo(b.scheduledDate));
+
     // Return max 4 tasks
     return tasks.length > 4 ? tasks.sublist(0, 4) : tasks;
   }
@@ -68,19 +74,23 @@ class PoolAppState extends ChangeNotifier {
   // Get tasks for a specific day
   List<ScheduledTask> getTasksForDate(DateTime date) {
     return _scheduledTasks
-        .where((task) =>
-            task.scheduledDate.year == date.year &&
-            task.scheduledDate.month == date.month &&
-            task.scheduledDate.day == date.day)
+        .where(
+          (task) =>
+              task.scheduledDate.year == date.year &&
+              task.scheduledDate.month == date.month &&
+              task.scheduledDate.day == date.day,
+        )
         .toList();
   }
 
   // Check if a date has any tasks
   bool hasTasksForDate(DateTime date) {
-    return _scheduledTasks.any((task) =>
-        task.scheduledDate.year == date.year &&
-        task.scheduledDate.month == date.month &&
-        task.scheduledDate.day == date.day);
+    return _scheduledTasks.any(
+      (task) =>
+          task.scheduledDate.year == date.year &&
+          task.scheduledDate.month == date.month &&
+          task.scheduledDate.day == date.day,
+    );
   }
 
   // Get a scheduled task by ID
@@ -103,7 +113,7 @@ class PoolAppState extends ChangeNotifier {
 
   void addIntervention(InterventionRecord record) {
     _interventionHistory.insert(0, record);
-    
+
     // Update pool status if it's a water control
     if (record.waterReading != null) {
       _currentPh = record.waterReading!.ph;
@@ -111,7 +121,7 @@ class PoolAppState extends ChangeNotifier {
       _currentSalt = record.waterReading!.salt;
       _lastUpdateTime = record.timestamp;
     }
-    
+
     notifyListeners();
   }
 
@@ -216,7 +226,7 @@ class PoolAppState extends ChangeNotifier {
     bool onlyWithNotes = false,
   }) {
     final last90Days = getRecordsLast90Days();
-    
+
     var filtered = last90Days.where((record) {
       if (type != null && record.type != type) return false;
       if (operator != null && record.operator != operator) return false;
@@ -233,9 +243,11 @@ class PoolAppState extends ChangeNotifier {
     final now = DateTime.now();
     final thirtyDaysAgo = now.subtract(const Duration(days: 30));
     return _interventionHistory
-        .where((record) =>
-            record.type == InterventionType.waterControl &&
-            record.timestamp.isAfter(thirtyDaysAgo))
+        .where(
+          (record) =>
+              record.type == InterventionType.waterControl &&
+              record.timestamp.isAfter(thirtyDaysAgo),
+        )
         .length;
   }
 
@@ -243,9 +255,11 @@ class PoolAppState extends ChangeNotifier {
     final now = DateTime.now();
     final thirtyDaysAgo = now.subtract(const Duration(days: 30));
     return _interventionHistory
-        .where((record) =>
-            record.type == InterventionType.maintenance &&
-            record.timestamp.isAfter(thirtyDaysAgo))
+        .where(
+          (record) =>
+              record.type == InterventionType.maintenance &&
+              record.timestamp.isAfter(thirtyDaysAgo),
+        )
         .length;
   }
 
@@ -294,16 +308,18 @@ class PoolAppState extends ChangeNotifier {
     if (ph < 7.2) {
       final notificationId = 'low-ph';
       if (!_hasActiveNotification(notificationId)) {
-        _addNotification(AppNotification(
-          id: notificationId,
-          type: NotificationType.lowPh,
-          title: 'pH basso',
-          message: 'È necessario un intervento manuale.',
-          timestamp: DateTime.now(),
-          priority: NotificationPriority.urgente,
-          isRead: false,
-          isActive: true,
-        ));
+        _addNotification(
+          AppNotification(
+            id: notificationId,
+            type: NotificationType.lowPh,
+            title: 'pH basso',
+            message: 'È necessario un intervento manuale.',
+            timestamp: DateTime.now(),
+            priority: NotificationPriority.urgente,
+            isRead: false,
+            isActive: true,
+          ),
+        );
       }
     } else {
       // Close low pH notification if pH is normal
@@ -315,16 +331,18 @@ class PoolAppState extends ChangeNotifier {
   void createTanicaTerminataNotification() {
     final notificationId = 'tanica-terminata';
     if (!_hasActiveNotification(notificationId)) {
-      _addNotification(AppNotification(
-        id: notificationId,
-        type: NotificationType.tanicaTerminata,
-        title: 'Tanica pH− terminata',
-        message: 'Sostituisci la tanica.',
-        timestamp: DateTime.now(),
-        priority: NotificationPriority.urgente,
-        isRead: false,
-        isActive: true,
-      ));
+      _addNotification(
+        AppNotification(
+          id: notificationId,
+          type: NotificationType.tanicaTerminata,
+          title: 'Tanica pH− terminata',
+          message: 'Sostituisci la tanica.',
+          timestamp: DateTime.now(),
+          priority: NotificationPriority.urgente,
+          isRead: false,
+          isActive: true,
+        ),
+      );
     }
   }
 
@@ -339,16 +357,18 @@ class PoolAppState extends ChangeNotifier {
     if (chlorine < 1.0) {
       final notificationId = 'chlorine-too-low';
       if (!_hasActiveNotification(notificationId)) {
-        _addNotification(AppNotification(
-          id: notificationId,
-          type: NotificationType.cloricoParaBasso,
-          title: 'Cloro critico',
-          message: 'È necessario un intervento manuale.',
-          timestamp: DateTime.now(),
-          priority: NotificationPriority.urgente,
-          isRead: false,
-          isActive: true,
-        ));
+        _addNotification(
+          AppNotification(
+            id: notificationId,
+            type: NotificationType.cloricoParaBasso,
+            title: 'Cloro critico',
+            message: 'È necessario un intervento manuale.',
+            timestamp: DateTime.now(),
+            priority: NotificationPriority.urgente,
+            isRead: false,
+            isActive: true,
+          ),
+        );
       }
     } else {
       closeNotification('chlorine-too-low');
@@ -358,16 +378,18 @@ class PoolAppState extends ChangeNotifier {
     if (chlorine > 4.0) {
       final notificationId = 'chlorine-too-high';
       if (!_hasActiveNotification(notificationId)) {
-        _addNotification(AppNotification(
-          id: notificationId,
-          type: NotificationType.cloricoParaAlto,
-          title: 'Cloro critico',
-          message: 'È necessario un intervento manuale.',
-          timestamp: DateTime.now(),
-          priority: NotificationPriority.urgente,
-          isRead: false,
-          isActive: true,
-        ));
+        _addNotification(
+          AppNotification(
+            id: notificationId,
+            type: NotificationType.cloricoParaAlto,
+            title: 'Cloro critico',
+            message: 'È necessario un intervento manuale.',
+            timestamp: DateTime.now(),
+            priority: NotificationPriority.urgente,
+            isRead: false,
+            isActive: true,
+          ),
+        );
       }
     } else {
       closeNotification('chlorine-too-high');
@@ -385,20 +407,21 @@ class PoolAppState extends ChangeNotifier {
           task.scheduledDate.year == yesterday.year &&
           task.scheduledDate.month == yesterday.month &&
           task.scheduledDate.day == yesterday.day) {
-        
         final notificationId = 'overdue-${task.id}';
         if (!_hasActiveNotification(notificationId)) {
-          _addNotification(AppNotification(
-            id: notificationId,
-            type: NotificationType.interventoInRitardo,
-            title: 'Intervento in ritardo',
-            message: task.title,
-            timestamp: DateTime.now(),
-            priority: NotificationPriority.normale,
-            isRead: false,
-            isActive: true,
-            relatedScheduledTaskId: task.id,
-          ));
+          _addNotification(
+            AppNotification(
+              id: notificationId,
+              type: NotificationType.interventoInRitardo,
+              title: 'Intervento in ritardo',
+              message: task.title,
+              timestamp: DateTime.now(),
+              priority: NotificationPriority.normale,
+              isRead: false,
+              isActive: true,
+              relatedScheduledTaskId: task.id,
+            ),
+          );
         }
       }
     }

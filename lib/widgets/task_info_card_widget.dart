@@ -76,7 +76,7 @@ class TaskInfoCardWidget extends StatelessWidget {
       'set',
       'ott',
       'nov',
-      'dic'
+      'dic',
     ];
     return '${date.day} ${months[date.month - 1]} ${date.year}';
   }
@@ -92,10 +92,7 @@ class TaskInfoCardWidget extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(
-          color: const Color(0xFFF0F4FA),
-          width: 1,
-        ),
+        border: Border.all(color: const Color(0xFFF0F4FA), width: 1),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.06),
@@ -169,7 +166,10 @@ class TaskInfoCardWidget extends StatelessWidget {
           if (task.recurrence != RecurrenceType.none)
             Column(
               children: [
-                _buildInfoRow('Ricorrenza', _getRecurrenceLabel(task.recurrence)),
+                _buildInfoRow(
+                  'Ricorrenza',
+                  _getRecurrenceLabel(task.recurrence),
+                ),
                 const SizedBox(height: 16),
               ],
             ),

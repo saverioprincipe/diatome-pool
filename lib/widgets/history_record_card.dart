@@ -56,14 +56,14 @@ class HistoryRecordCard extends StatelessWidget {
 
   String _buildMaintenanceSummary() {
     if (record.maintenanceTasks.isEmpty) return '';
-    
+
     final tasks = record.maintenanceTasks
         .take(2)
         .map((t) => _getTaskName(t))
         .toList();
-    
+
     final taskSummary = tasks.join(', ');
-    
+
     if (record.maintenanceTasks.length > 2) {
       return '$taskSummary +${record.maintenanceTasks.length - 2} altre';
     }
@@ -72,7 +72,7 @@ class HistoryRecordCard extends StatelessWidget {
 
   String _buildNotesPreview() {
     if (record.notes == null || record.notes!.isEmpty) return '';
-    
+
     final text = record.notes!;
     if (text.length > 80) {
       return '${text.substring(0, 80)}...';
@@ -101,10 +101,7 @@ class HistoryRecordCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(14),
-          border: Border.all(
-            color: AppColors.border,
-            width: 0.5,
-          ),
+          border: Border.all(color: AppColors.border, width: 0.5),
           boxShadow: [
             BoxShadow(
               color: AppColors.navy.withValues(alpha: 0.03),
@@ -126,11 +123,7 @@ class HistoryRecordCard extends StatelessWidget {
                     color: _getIconColor().withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  child: Icon(
-                    _getIconData(),
-                    color: _getIconColor(),
-                    size: 22,
-                  ),
+                  child: Icon(_getIconData(), color: _getIconColor(), size: 22),
                 ),
                 const SizedBox(width: 12),
                 Expanded(

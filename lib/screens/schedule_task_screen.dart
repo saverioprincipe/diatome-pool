@@ -77,7 +77,10 @@ class _ScheduleTaskScreenState extends State<ScheduleTaskScreen> {
             _buildCustomHeader(),
             Expanded(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 18,
+                  vertical: 16,
+                ),
                 child: Center(
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 440),
@@ -131,18 +134,16 @@ class _ScheduleTaskScreenState extends State<ScheduleTaskScreen> {
                 border: Border.all(color: AppColors.border, width: 1),
               ),
               child: Center(
-                child: Icon(
-                  Icons.arrow_back,
-                  color: AppColors.navy,
-                  size: 20,
-                ),
+                child: Icon(Icons.arrow_back, color: AppColors.navy, size: 20),
               ),
             ),
           ),
           const SizedBox(width: 16),
           Expanded(
             child: Text(
-              widget.taskToEdit != null ? 'Modifica intervento' : 'Programma intervento',
+              widget.taskToEdit != null
+                  ? 'Modifica intervento'
+                  : 'Programma intervento',
               style: Theme.of(context).textTheme.titleLarge?.copyWith(
                 color: AppColors.navy,
                 fontWeight: FontWeight.w600,
@@ -186,10 +187,7 @@ class _ScheduleTaskScreenState extends State<ScheduleTaskScreen> {
               value: _selectedType,
               underline: const SizedBox(),
               items: _taskTypes.map((type) {
-                return DropdownMenuItem(
-                  value: type.$1,
-                  child: Text(type.$2),
-                );
+                return DropdownMenuItem(value: type.$1, child: Text(type.$2));
               }).toList(),
               onChanged: (value) {
                 if (value != null) setState(() => _selectedType = value);
@@ -249,11 +247,7 @@ class _ScheduleTaskScreenState extends State<ScheduleTaskScreen> {
                     fontWeight: FontWeight.w600,
                   ),
                 ),
-                Icon(
-                  Icons.calendar_today,
-                  color: AppColors.sky,
-                  size: 20,
-                ),
+                Icon(Icons.calendar_today, color: AppColors.sky, size: 20),
               ],
             ),
           ),
@@ -281,11 +275,15 @@ class _ScheduleTaskScreenState extends State<ScheduleTaskScreen> {
             final isSelected = operator == _selectedOperator;
             return GestureDetector(
               onTap: () {
-                setState(() =>
-                    _selectedOperator = isSelected ? null : operator);
+                setState(
+                  () => _selectedOperator = isSelected ? null : operator,
+                );
               },
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 10,
+                ),
                 decoration: BoxDecoration(
                   gradient: isSelected
                       ? LinearGradient(
@@ -334,7 +332,9 @@ class _ScheduleTaskScreenState extends State<ScheduleTaskScreen> {
                       operator,
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         color: isSelected ? Colors.white : AppColors.secondary,
-                        fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
+                        fontWeight: isSelected
+                            ? FontWeight.w600
+                            : FontWeight.normal,
                       ),
                     ),
                   ],
@@ -418,9 +418,9 @@ class _ScheduleTaskScreenState extends State<ScheduleTaskScreen> {
         children: [
           Text(
             'Ogni',
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              color: AppColors.navy,
-            ),
+            style: Theme.of(
+              context,
+            ).textTheme.bodyMedium?.copyWith(color: AppColors.navy),
           ),
           const SizedBox(width: 8),
           Expanded(
@@ -429,21 +429,26 @@ class _ScheduleTaskScreenState extends State<ScheduleTaskScreen> {
               onChanged: (value) {
                 setState(() => _customDayInterval = int.tryParse(value) ?? 7);
               },
-              controller: TextEditingController(text: _customDayInterval.toString()),
+              controller: TextEditingController(
+                text: _customDayInterval.toString(),
+              ),
               decoration: InputDecoration(
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8),
                 ),
-                contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+                contentPadding: const EdgeInsets.symmetric(
+                  horizontal: 8,
+                  vertical: 8,
+                ),
               ),
             ),
           ),
           const SizedBox(width: 8),
           Text(
             'giorni',
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              color: AppColors.navy,
-            ),
+            style: Theme.of(
+              context,
+            ).textTheme.bodyMedium?.copyWith(color: AppColors.navy),
           ),
         ],
       ),
@@ -544,13 +549,16 @@ class _ScheduleTaskScreenState extends State<ScheduleTaskScreen> {
     );
 
     final task = ScheduledTask(
-      id: widget.taskToEdit?.id ?? DateTime.now().millisecondsSinceEpoch.toString(),
+      id:
+          widget.taskToEdit?.id ??
+          DateTime.now().millisecondsSinceEpoch.toString(),
       title: ScheduledTask.getTaskTypeLabel(_selectedType),
       type: _selectedType,
       scheduledDate: _selectedDate,
       recurrence: _selectedRecurrence,
-      customDaysInterval:
-          _selectedRecurrence == RecurrenceType.custom ? _customDayInterval : null,
+      customDaysInterval: _selectedRecurrence == RecurrenceType.custom
+          ? _customDayInterval
+          : null,
       assignedOperator: _selectedOperator,
       notes: _notes.isNotEmpty ? _notes : null,
       status: isOverdue ? TaskStatus.overdue : TaskStatus.scheduled,

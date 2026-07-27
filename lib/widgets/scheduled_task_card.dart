@@ -6,11 +6,7 @@ class ScheduledTaskCard extends StatelessWidget {
   final ScheduledTask task;
   final VoidCallback onTap;
 
-  const ScheduledTaskCard({
-    super.key,
-    required this.task,
-    required this.onTap,
-  });
+  const ScheduledTaskCard({super.key, required this.task, required this.onTap});
 
   Color _getStatusColor() {
     switch (task.status) {
@@ -71,8 +67,10 @@ class ScheduledTaskCard extends StatelessWidget {
                   ),
                 ),
                 Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 4,
+                  ),
                   decoration: BoxDecoration(
                     color: statusColor.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(8),
@@ -91,9 +89,9 @@ class ScheduledTaskCard extends StatelessWidget {
             const SizedBox(height: 8),
             Text(
               dateStr,
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: AppColors.secondary,
-              ),
+              style: Theme.of(
+                context,
+              ).textTheme.bodySmall?.copyWith(color: AppColors.secondary),
             ),
             if (task.assignedOperator != null) ...[
               const SizedBox(height: 4),

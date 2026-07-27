@@ -1,23 +1,17 @@
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
-
-// NOTA: Testi e immagini definitivi saranno inseriti dopo il completamento dell'app.
-// Sezioni da ampliare:
-// - Come si effettua il controllo: aggiungere passaggi dettagliati con immagini
-// - Dove prelevare il campione: aggiungere diagramma della piscina e foto
-// - Valori di riferimento: aggiungere tabella interattiva
-// - Note operative: aggiungere checklist e consigli video
+import 'water_test_ph_chlorine_guide_screen.dart';
+import 'water_test_salt_guide_screen.dart';
 
 class WaterControlGuideScreen extends StatefulWidget {
   const WaterControlGuideScreen({super.key});
 
   @override
-  State<WaterControlGuideScreen> createState() => _WaterControlGuideScreenState();
+  State<WaterControlGuideScreen> createState() =>
+      _WaterControlGuideScreenState();
 }
 
 class _WaterControlGuideScreenState extends State<WaterControlGuideScreen> {
-  final Set<int> _expandedSections = {};
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -25,10 +19,11 @@ class _WaterControlGuideScreenState extends State<WaterControlGuideScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-              color: AppColors.background,
-              child: Row(
+            // Header
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   GestureDetector(
                     onTap: () => Navigator.pop(context),
@@ -38,80 +33,142 @@ class _WaterControlGuideScreenState extends State<WaterControlGuideScreen> {
                       decoration: BoxDecoration(
                         color: Colors.white,
                         shape: BoxShape.circle,
-                        border: Border.all(color: AppColors.border, width: 1),
+                        border: Border.all(color: AppColors.border, width: 0.5),
                       ),
-                      child: Center(
-                        child: Icon(
-                          Icons.arrow_back,
-                          color: AppColors.navy,
-                          size: 20,
-                        ),
+                      child: const Icon(
+                        Icons.arrow_back_rounded,
+                        color: AppColors.navy,
+                        size: 20,
                       ),
                     ),
                   ),
-                  const SizedBox(width: 16),
-                  Expanded(
-                    child: Text(
-                      'Controllo acqua',
-                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        color: AppColors.navy,
-                        fontWeight: FontWeight.w600,
-                      ),
+                  const SizedBox(height: 16),
+                  const Text(
+                    'Guida al controllo dell\'acqua',
+                    style: TextStyle(
+                      color: AppColors.navy,
+                      fontSize: 22,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  const Text(
+                    'Istruzioni per misurare pH, cloro libero e sale',
+                    style: TextStyle(
+                      color: AppColors.secondary,
+                      fontSize: 13,
+                      fontWeight: FontWeight.w400,
                     ),
                   ),
                 ],
               ),
             ),
+            // Content
             Expanded(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
                 child: Center(
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 440),
                     child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        _buildExpandableSection(
-                          0,
-                          'Come si effettua il controllo',
-                          'Il controllo acqua deve essere eseguito quotidianamente. Utilizza i reagenti forniti nel kit di test per misurare pH, cloro e salinità. Registra i valori misurati nell\'app.',
-                        ),
-                        const SizedBox(height: 12),
-                        _buildExpandableSection(
-                          1,
-                          'Dove prelevare il campione',
-                          'Preleva il campione a almeno 30 cm di profondità, lontano dagli skimmer e dai getti. Utilizza un contenitore pulito per il prelievo.',
-                        ),
-                        const SizedBox(height: 12),
-                        _buildExpandableSection(
-                          2,
-                          'Valori di riferimento',
-                          'pH: 7,2–7,6 | Cloro: 1,0–2,0 mg/L | Sale: 2.700–4.000 ppm',
-                        ),
-                        const SizedBox(height: 12),
-                        _buildExpandableSection(
-                          3,
-                          'Note operative',
-                          'Mantieni il kit di test in luogo fresco e asciutto. Sostituisci i reagenti scaduti. Calibra i sensori secondo le istruzioni del produttore.',
-                        ),
-                        const SizedBox(height: 20),
-                        // NOTA: Spazio predisposto per le future immagini delle guide
-                        Container(
-                          height: 120,
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(14),
-                            border: Border.all(color: AppColors.border, width: 1),
-                          ),
-                          child: Center(
-                            child: Text(
-                              '📷 Spazio riservato per immagini guide',
-                              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                color: AppColors.secondary,
+                        // Introduction card
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          child: Container(
+                            padding: const EdgeInsets.all(20),
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(20),
+                              border: Border.all(
+                                color: AppColors.border,
+                                width: 0.5,
                               ),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: AppColors.navy.withValues(alpha: 0.06),
+                                  blurRadius: 16,
+                                  offset: const Offset(0, 4),
+                                ),
+                              ],
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                const Text(
+                                  'Prima di iniziare',
+                                  style: TextStyle(
+                                    color: AppColors.navy,
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                                const SizedBox(height: 8),
+                                const Text(
+                                  'Utilizza strumenti puliti, reagenti non scaduti e preleva sempre un campione rappresentativo dell\'acqua.',
+                                  style: TextStyle(
+                                    color: AppColors.secondary,
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w400,
+                                    height: 1.5,
+                                  ),
+                                ),
+                                const SizedBox(height: 16),
+                                // Placeholder for tools
+                                Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    _toolPlaceholder('Comparatore'),
+                                    _toolPlaceholder('Phenol Red'),
+                                    _toolPlaceholder('DPD 1'),
+                                    _toolPlaceholder('AquaChek'),
+                                  ],
+                                ),
+                              ],
                             ),
                           ),
                         ),
+                        const SizedBox(height: 24),
+                        // Test selector
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              // Test 1: pH and Chlorine
+                              _buildTestCard(
+                                'Test pH e cloro',
+                                'Comparatore con pastiglie\nPhenol Red e DPD 1',
+                                () {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (_) =>
+                                          const WaterTestPhChlorineGuideScreen(),
+                                    ),
+                                  );
+                                },
+                              ),
+                              const SizedBox(height: 12),
+                              // Test 2: Salt
+                              _buildTestCard(
+                                'Test del sale',
+                                'Strisce titolatrici\nAquaChek Salt',
+                                () {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (_) =>
+                                          const WaterTestSaltGuideScreen(),
+                                    ),
+                                  );
+                                },
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: 32),
                       ],
                     ),
                   ),
@@ -124,75 +181,85 @@ class _WaterControlGuideScreenState extends State<WaterControlGuideScreen> {
     );
   }
 
-  Widget _buildExpandableSection(
-    int index,
-    String title,
-    String content,
-  ) {
-    final isExpanded = _expandedSections.contains(index);
+  Widget _toolPlaceholder(String label) {
+    return Column(
+      children: [
+        Container(
+          width: 60,
+          height: 60,
+          decoration: BoxDecoration(
+            color: AppColors.softBlue,
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: const Center(
+            child: Text('📷', style: TextStyle(fontSize: 24)),
+          ),
+        ),
+        const SizedBox(height: 6),
+        SizedBox(
+          width: 70,
+          child: Text(
+            label,
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+              color: AppColors.secondary,
+              fontSize: 11,
+              fontWeight: FontWeight.w400,
+              height: 1.2,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
 
+  Widget _buildTestCard(String title, String subtitle, VoidCallback onTap) {
     return GestureDetector(
-      onTap: () {
-        setState(() {
-          if (isExpanded) {
-            _expandedSections.remove(index);
-          } else {
-            _expandedSections.add(index);
-          }
-        });
-      },
+      onTap: onTap,
       child: Container(
+        padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: AppColors.border, width: 1),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: AppColors.border, width: 0.5),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.04),
-              blurRadius: 8,
+              color: AppColors.navy.withValues(alpha: 0.06),
+              blurRadius: 12,
               offset: const Offset(0, 2),
             ),
           ],
         ),
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Padding(
-              padding: const EdgeInsets.all(14),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      title,
-                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        color: AppColors.navy,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
-                  Icon(
-                    isExpanded ? Icons.expand_less : Icons.expand_more,
-                    color: AppColors.blue,
-                    size: 24,
-                  ),
-                ],
+            Text(
+              title,
+              style: const TextStyle(
+                color: AppColors.navy,
+                fontSize: 16,
+                fontWeight: FontWeight.w700,
               ),
             ),
-            if (isExpanded) ...[
-              Container(
-                height: 1,
-                color: AppColors.border,
+            const SizedBox(height: 6),
+            Text(
+              subtitle,
+              style: const TextStyle(
+                color: AppColors.secondary,
+                fontSize: 13,
+                fontWeight: FontWeight.w400,
+                height: 1.4,
               ),
-              Padding(
-                padding: const EdgeInsets.all(14),
-                child: Text(
-                  content,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: AppColors.secondary,
-                    height: 1.5,
-                  ),
-                ),
+            ),
+            const SizedBox(height: 12),
+            const Align(
+              alignment: Alignment.centerRight,
+              child: Icon(
+                Icons.arrow_forward_rounded,
+                color: AppColors.blue,
+                size: 20,
               ),
-            ],
+            ),
           ],
         ),
       ),

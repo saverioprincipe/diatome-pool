@@ -15,10 +15,10 @@ class HistorySummaryCard extends StatelessWidget {
 
   String _formatDate(DateTime? date) {
     if (date == null) return 'Mai';
-    
+
     final now = DateTime.now();
     final difference = now.difference(date);
-    
+
     if (difference.inDays == 0) {
       return 'Oggi';
     } else if (difference.inDays == 1) {
@@ -40,10 +40,7 @@ class HistorySummaryCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: AppColors.border,
-          width: 0.5,
-        ),
+        border: Border.all(color: AppColors.border, width: 0.5),
         boxShadow: [
           BoxShadow(
             color: AppColors.navy.withValues(alpha: 0.03),

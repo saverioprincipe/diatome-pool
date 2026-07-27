@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import '../models/intervention_record.dart';
 import '../state/pool_app_state.dart';
+import '../state/auth_state.dart';
 import '../theme/app_theme.dart';
 import '../widgets/cupertino_value_picker.dart';
 import '../widgets/guide_access_card.dart';
@@ -48,7 +49,10 @@ class _NewInterventionScreenState extends State<NewInterventionScreen> {
             _buildCustomHeader(),
             Expanded(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 18,
+                  vertical: 16,
+                ),
                 child: Center(
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 440),
@@ -74,7 +78,10 @@ class _NewInterventionScreenState extends State<NewInterventionScreen> {
             ),
             if (_selectedType != null)
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 18,
+                  vertical: 16,
+                ),
                 child: _buildSaveButton(),
               ),
           ],
@@ -100,11 +107,7 @@ class _NewInterventionScreenState extends State<NewInterventionScreen> {
                 border: Border.all(color: AppColors.border, width: 1),
               ),
               child: Center(
-                child: Icon(
-                  Icons.arrow_back,
-                  color: AppColors.navy,
-                  size: 20,
-                ),
+                child: Icon(Icons.arrow_back, color: AppColors.navy, size: 20),
               ),
             ),
           ),
@@ -137,9 +140,9 @@ class _NewInterventionScreenState extends State<NewInterventionScreen> {
         const SizedBox(height: 8),
         Text(
           'Seleziona il tipo di registrazione',
-          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-            color: AppColors.secondary,
-          ),
+          style: Theme.of(
+            context,
+          ).textTheme.bodyMedium?.copyWith(color: AppColors.secondary),
         ),
         const SizedBox(height: 20),
         _buildOperatorChips(),
@@ -192,13 +195,7 @@ class _NewInterventionScreenState extends State<NewInterventionScreen> {
                 color: AppColors.sky.withValues(alpha: 0.15),
                 shape: BoxShape.circle,
               ),
-              child: Center(
-                child: Icon(
-                  icon,
-                  size: 24,
-                  color: AppColors.sky,
-                ),
-              ),
+              child: Center(child: Icon(icon, size: 24, color: AppColors.sky)),
             ),
             const SizedBox(width: 16),
             Expanded(
@@ -215,9 +212,9 @@ class _NewInterventionScreenState extends State<NewInterventionScreen> {
                   const SizedBox(height: 4),
                   Text(
                     description,
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: AppColors.secondary,
-                    ),
+                    style: Theme.of(
+                      context,
+                    ).textTheme.bodySmall?.copyWith(color: AppColors.secondary),
                   ),
                 ],
               ),
@@ -249,7 +246,10 @@ class _NewInterventionScreenState extends State<NewInterventionScreen> {
             return GestureDetector(
               onTap: () => setState(() => _selectedOperator = operator),
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 10,
+                ),
                 decoration: BoxDecoration(
                   gradient: isSelected
                       ? LinearGradient(
@@ -298,7 +298,9 @@ class _NewInterventionScreenState extends State<NewInterventionScreen> {
                       operator,
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         color: isSelected ? Colors.white : AppColors.secondary,
-                        fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
+                        fontWeight: isSelected
+                            ? FontWeight.w600
+                            : FontWeight.normal,
                       ),
                     ),
                   ],
@@ -351,35 +353,47 @@ class _NewInterventionScreenState extends State<NewInterventionScreen> {
           );
         }, _getPhStatus()),
         const SizedBox(height: 12),
-        _buildWaterParameterCard('Cloro libero', _chlorine, '1,0 - 2,0 mg/L', () async {
-          showCupertinoModalPopup(
-            context: context,
-            builder: (_) => CupertinoValuePicker(
-              label: 'Cloro libero',
-              initialValue: _chlorine,
-              minValue: 0.0,
-              maxValue: 5.0,
-              step: 0.1,
-              valueFormatter: (v) => '${v.toStringAsFixed(1)} mg/L',
-              onChanged: (value) => setState(() => _chlorine = value),
-            ),
-          );
-        }, _getChlorineStatus()),
+        _buildWaterParameterCard(
+          'Cloro libero',
+          _chlorine,
+          '1,0 - 2,0 mg/L',
+          () async {
+            showCupertinoModalPopup(
+              context: context,
+              builder: (_) => CupertinoValuePicker(
+                label: 'Cloro libero',
+                initialValue: _chlorine,
+                minValue: 0.0,
+                maxValue: 5.0,
+                step: 0.1,
+                valueFormatter: (v) => '${v.toStringAsFixed(1)} mg/L',
+                onChanged: (value) => setState(() => _chlorine = value),
+              ),
+            );
+          },
+          _getChlorineStatus(),
+        ),
         const SizedBox(height: 12),
-        _buildWaterParameterCard('Sale', _salt.toDouble(), '2.700 - 4.000 ppm', () async {
-          showCupertinoModalPopup(
-            context: context,
-            builder: (_) => CupertinoValuePicker(
-              label: 'Sale',
-              initialValue: _salt.toDouble(),
-              minValue: 2000,
-              maxValue: 5000,
-              step: 100,
-              valueFormatter: (v) => '${v.toInt()} ppm',
-              onChanged: (value) => setState(() => _salt = value.toInt()),
-            ),
-          );
-        }, _getSaltStatus()),
+        _buildWaterParameterCard(
+          'Sale',
+          _salt.toDouble(),
+          '2.700 - 4.000 ppm',
+          () async {
+            showCupertinoModalPopup(
+              context: context,
+              builder: (_) => CupertinoValuePicker(
+                label: 'Sale',
+                initialValue: _salt.toDouble(),
+                minValue: 2000,
+                maxValue: 5000,
+                step: 100,
+                valueFormatter: (v) => '${v.toInt()} ppm',
+                onChanged: (value) => setState(() => _salt = value.toInt()),
+              ),
+            );
+          },
+          _getSaltStatus(),
+        ),
         const SizedBox(height: 20),
         _buildNotesField(
           'Note',
@@ -401,8 +415,8 @@ class _NewInterventionScreenState extends State<NewInterventionScreen> {
     String displayValue = label == 'pH'
         ? value.toStringAsFixed(1).replaceAll('.', ',')
         : label == 'Cloro libero'
-            ? value.toStringAsFixed(1).replaceAll('.', ',')
-            : value.toInt().toString();
+        ? value.toStringAsFixed(1).replaceAll('.', ',')
+        : value.toInt().toString();
 
     return GestureDetector(
       onTap: onTap,
@@ -444,9 +458,9 @@ class _NewInterventionScreenState extends State<NewInterventionScreen> {
                 children: [
                   Text(
                     label,
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: AppColors.secondary,
-                    ),
+                    style: Theme.of(
+                      context,
+                    ).textTheme.bodySmall?.copyWith(color: AppColors.secondary),
                   ),
                   const SizedBox(height: 4),
                   Row(
@@ -469,7 +483,10 @@ class _NewInterventionScreenState extends State<NewInterventionScreen> {
                   ),
                   const SizedBox(height: 6),
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 4,
+                    ),
                     decoration: BoxDecoration(
                       color: (status['color'] as Color).withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(6),
@@ -485,11 +502,7 @@ class _NewInterventionScreenState extends State<NewInterventionScreen> {
                 ],
               ),
             ),
-            Icon(
-              Icons.chevron_right,
-              color: AppColors.border,
-              size: 20,
-            ),
+            Icon(Icons.chevron_right, color: AppColors.border, size: 20),
           ],
         ),
       ),
@@ -498,20 +511,11 @@ class _NewInterventionScreenState extends State<NewInterventionScreen> {
 
   Map<String, dynamic> _getPhStatus() {
     if (_ph < 7.2) {
-      return {
-        'label': 'pH basso',
-        'color': AppColors.blue,
-      };
+      return {'label': 'pH basso', 'color': AppColors.blue};
     } else if (_ph > 7.6) {
-      return {
-        'label': 'Sistema auto',
-        'color': AppColors.blue,
-      };
+      return {'label': 'Sistema auto', 'color': AppColors.blue};
     } else {
-      return {
-        'label': 'Regolare',
-        'color': AppColors.success,
-      };
+      return {'label': 'Regolare', 'color': AppColors.success};
     }
   }
 
@@ -533,12 +537,28 @@ class _NewInterventionScreenState extends State<NewInterventionScreen> {
 
   Widget _buildMaintenanceForm() {
     final tasks = [
-      (MaintenanceTask.antialgaeTreatment, 'Trattamento antialga', Icons.science_outlined),
-      (MaintenanceTask.prefilteCleaning, 'Pulizia prefiltro', Icons.filter_list),
+      (
+        MaintenanceTask.antialgaeTreatment,
+        'Trattamento antialga',
+        Icons.science_outlined,
+      ),
+      (
+        MaintenanceTask.prefilteCleaning,
+        'Pulizia prefiltro',
+        Icons.filter_list,
+      ),
       (MaintenanceTask.filterCleaning, 'Pulizia filtro', Icons.filter_list),
       (MaintenanceTask.poolCleaning, 'Pulizia piscina', Icons.water_outlined),
-      (MaintenanceTask.phMinusTankControl, 'Controllo tanica pH−', Icons.local_shipping_outlined),
-      (MaintenanceTask.phMinusTankReplacement, 'Sostituzione tanica pH−', Icons.local_shipping_outlined),
+      (
+        MaintenanceTask.phMinusTankControl,
+        'Controllo tanica pH−',
+        Icons.local_shipping_outlined,
+      ),
+      (
+        MaintenanceTask.phMinusTankReplacement,
+        'Sostituzione tanica pH−',
+        Icons.local_shipping_outlined,
+      ),
       (MaintenanceTask.other, 'Altro', Icons.more_horiz),
     ];
 
@@ -559,9 +579,7 @@ class _NewInterventionScreenState extends State<NewInterventionScreen> {
           onTap: () {
             Navigator.push(
               context,
-              MaterialPageRoute(
-                builder: (_) => const MaintenanceGuideScreen(),
-              ),
+              MaterialPageRoute(builder: (_) => const MaintenanceGuideScreen()),
             );
           },
         ),
@@ -635,13 +653,7 @@ class _NewInterventionScreenState extends State<NewInterventionScreen> {
                 color: AppColors.sky.withValues(alpha: 0.15),
                 shape: BoxShape.circle,
               ),
-              child: Center(
-                child: Icon(
-                  icon,
-                  color: AppColors.sky,
-                  size: 20,
-                ),
-              ),
+              child: Center(child: Icon(icon, color: AppColors.sky, size: 20)),
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -666,11 +678,7 @@ class _NewInterventionScreenState extends State<NewInterventionScreen> {
               ),
               child: isSelected
                   ? const Center(
-                      child: Icon(
-                        Icons.check,
-                        size: 14,
-                        color: Colors.white,
-                      ),
+                      child: Icon(Icons.check, size: 14, color: Colors.white),
                     )
                   : null,
             ),
@@ -778,14 +786,11 @@ class _NewInterventionScreenState extends State<NewInterventionScreen> {
 
   void _saveIntervention() {
     final state = PoolAppState();
+    final authUser = AuthState().currentUser;
 
     WaterReading? waterReading;
     if (_selectedType == InterventionType.waterControl) {
-      waterReading = WaterReading(
-        ph: _ph,
-        chlorine: _chlorine,
-        salt: _salt,
-      );
+      waterReading = WaterReading(ph: _ph, chlorine: _chlorine, salt: _salt);
     }
 
     final record = InterventionRecord(
@@ -798,14 +803,16 @@ class _NewInterventionScreenState extends State<NewInterventionScreen> {
       notes: _selectedType == InterventionType.waterControl
           ? (_waterNotes.isNotEmpty ? _waterNotes : null)
           : (_maintenanceNotes.isNotEmpty ? _maintenanceNotes : null),
+      createdByUserId: authUser?.id,
+      createdByDisplayName: authUser?.displayName,
     );
 
     state.addIntervention(record);
 
     if (mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Intervento salvato')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Intervento salvato')));
       Navigator.pop(context);
     }
   }

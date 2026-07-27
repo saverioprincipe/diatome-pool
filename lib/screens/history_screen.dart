@@ -59,8 +59,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
       if (_selectedOperator != null && record.operator != _selectedOperator) {
         return false;
       }
-      if (_onlyWithNotes &&
-          (record.notes == null || record.notes!.isEmpty)) {
+      if (_onlyWithNotes && (record.notes == null || record.notes!.isEmpty)) {
         return false;
       }
 
@@ -115,7 +114,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
       'settembre',
       'ottobre',
       'novembre',
-      'dicembre'
+      'dicembre',
     ];
     return months[month - 1];
   }
@@ -162,9 +161,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                         children: [
                           Text(
                             'Storico',
-                            style: Theme.of(context)
-                                .textTheme
-                                .headlineSmall
+                            style: Theme.of(context).textTheme.headlineSmall
                                 ?.copyWith(
                                   color: AppColors.navy,
                                   fontWeight: FontWeight.w700,
@@ -316,9 +313,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                         context,
                         MaterialPageRoute(
                           builder: (context) =>
-                              InterventionRecordDetailScreen(
-                            record: record,
-                          ),
+                              InterventionRecordDetailScreen(record: record),
                         ),
                       );
                     },
@@ -359,9 +354,9 @@ class _HistoryScreenState extends State<HistoryScreen> {
             Text(
               'Nessuna attività registrata',
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    color: AppColors.navy,
-                    fontWeight: FontWeight.w600,
-                  ),
+                color: AppColors.navy,
+                fontWeight: FontWeight.w600,
+              ),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 6),
@@ -380,15 +375,15 @@ class _HistoryScreenState extends State<HistoryScreen> {
                 // Navigate to new intervention screen
                 // For now, just show a snackbar
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                    content: Text('Apri nuovo intervento'),
-                  ),
+                  const SnackBar(content: Text('Apri nuovo intervento')),
                 );
               },
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.blue,
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 24, vertical: 11),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 24,
+                  vertical: 11,
+                ),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12),
                 ),

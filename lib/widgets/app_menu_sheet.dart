@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import '../models/app_user.dart';
 import '../theme/app_theme.dart';
+import '../widgets/profile/profile_header_card.dart';
 
 class AppMenuSheet extends StatelessWidget {
   final VoidCallback onSettingsTap;
   final VoidCallback onGuidesTap;
-  // Reserved for future Firebase Authentication integration:
+  final AppUser? currentUser;
   final VoidCallback? onProfileTap;
   final VoidCallback? onLogoutTap;
 
@@ -12,6 +14,7 @@ class AppMenuSheet extends StatelessWidget {
     super.key,
     required this.onSettingsTap,
     required this.onGuidesTap,
+    this.currentUser,
     this.onProfileTap,
     this.onLogoutTap,
   });
@@ -42,7 +45,7 @@ class AppMenuSheet extends StatelessWidget {
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Column(
+                  const Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
@@ -54,7 +57,7 @@ class AppMenuSheet extends StatelessWidget {
                           height: 1.2,
                         ),
                       ),
-                      const SizedBox(height: 4),
+                      SizedBox(height: 4),
                       Text(
                         'Gestione e informazioni',
                         style: TextStyle(
@@ -77,11 +80,11 @@ class AppMenuSheet extends StatelessWidget {
                         child: Ink(
                           width: 40,
                           height: 40,
-                          decoration: BoxDecoration(
+                          decoration: const BoxDecoration(
                             color: AppColors.softBlue,
                             shape: BoxShape.circle,
                           ),
-                          child: Icon(
+                          child: const Icon(
                             Icons.close_rounded,
                             color: AppColors.blue,
                             size: 20,
@@ -92,9 +95,23 @@ class AppMenuSheet extends StatelessWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: 24),
 
-              // Menu Items
+              // Profile card when authenticated
+              if (currentUser != null) ...[
+                const SizedBox(height: 20),
+                ProfileHeaderCard(
+                  user: currentUser!,
+                  onTap: onProfileTap != null
+                      ? () {
+                          Navigator.pop(context);
+                          onProfileTap!();
+                        }
+                      : null,
+                ),
+              ],
+
+              const SizedBox(height: 20),
+
               _MenuItem(
                 icon: Icons.settings_rounded,
                 title: 'Impostazioni',
@@ -114,6 +131,23 @@ class AppMenuSheet extends StatelessWidget {
                   onGuidesTap();
                 },
               ),
+
+              // Logout button when authenticated
+              if (currentUser != null && onLogoutTap != null) ...[
+                const SizedBox(height: 20),
+                const Divider(
+                  height: 1,
+                  thickness: 0.5,
+                  color: AppColors.border,
+                ),
+                const SizedBox(height: 12),
+                _LogoutItem(
+                  onTap: () {
+                    Navigator.pop(context);
+                    onLogoutTap!();
+                  },
+                ),
+              ],
             ],
           ),
         ),
@@ -147,10 +181,7 @@ class _MenuItem extends StatelessWidget {
           decoration: BoxDecoration(
             color: AppColors.softBlue,
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(
-              color: AppColors.border,
-              width: 0.5,
-            ),
+            border: Border.all(color: AppColors.border, width: 0.5),
           ),
           child: Row(
             children: [
@@ -168,11 +199,7 @@ class _MenuItem extends StatelessWidget {
                   ],
                 ),
                 child: Center(
-                  child: Icon(
-                    icon,
-                    color: AppColors.blue,
-                    size: 22,
-                  ),
+                  child: Icon(icon, color: AppColors.blue, size: 22),
                 ),
               ),
               const SizedBox(width: 12),
@@ -182,7 +209,7 @@ class _MenuItem extends StatelessWidget {
                   children: [
                     Text(
                       title,
-                      style: TextStyle(
+                      style: const TextStyle(
                         color: AppColors.navy,
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
@@ -193,7 +220,7 @@ class _MenuItem extends StatelessWidget {
                       subtitle,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
+                      style: const TextStyle(
                         color: AppColors.secondary,
                         fontSize: 12,
                         fontWeight: FontWeight.w400,
@@ -203,10 +230,44 @@ class _MenuItem extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 8),
-              Icon(
+              const Icon(
                 Icons.chevron_right_rounded,
                 color: AppColors.secondary,
                 size: 20,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _LogoutItem extends StatelessWidget {
+  final VoidCallback onTap;
+
+  const _LogoutItem({required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(12),
+        child: Ink(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          child: const Row(
+            children: [
+              Icon(Icons.logout_rounded, color: Color(0xFFD94040), size: 20),
+              SizedBox(width: 12),
+              Text(
+                'Esci',
+                style: TextStyle(
+                  color: Color(0xFFD94040),
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
             ],
           ),

@@ -41,14 +41,8 @@ abstract final class AppTheme {
           fontSize: 18,
           fontWeight: FontWeight.w700,
         ),
-        bodyLarge: TextStyle(
-          color: AppColors.navy,
-          fontSize: 16,
-        ),
-        bodyMedium: TextStyle(
-          color: AppColors.secondary,
-          fontSize: 14,
-        ),
+        bodyLarge: TextStyle(color: AppColors.navy, fontSize: 16),
+        bodyMedium: TextStyle(color: AppColors.secondary, fontSize: 14),
       ),
     );
   }

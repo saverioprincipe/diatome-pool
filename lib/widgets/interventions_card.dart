@@ -89,9 +89,7 @@ class InterventionsCard extends StatelessWidget {
                   final task = upcomingTasks[index];
                   return Column(
                     children: [
-                      _TaskRow(
-                        task: task,
-                      ),
+                      _TaskRow(task: task),
                       if (index != upcomingTasks.length - 1)
                         const Divider(
                           height: 1,
@@ -110,9 +108,7 @@ class InterventionsCard extends StatelessWidget {
 }
 
 class _TaskRow extends StatelessWidget {
-  const _TaskRow({
-    required this.task,
-  });
+  const _TaskRow({required this.task});
 
   final dynamic task;
 
@@ -144,13 +140,15 @@ class _TaskRow extends StatelessWidget {
 
   IconData _getIconForType(dynamic type) {
     final typeString = type.toString();
-    if (typeString.contains('phChlorineControl') || typeString.contains('saltControl')) {
+    if (typeString.contains('phChlorineControl') ||
+        typeString.contains('saltControl')) {
       return Icons.water_drop_outlined;
     }
     if (typeString.contains('antialgaTreatment')) {
       return Icons.eco_outlined;
     }
-    if (typeString.contains('Cleaning') || typeString.contains('poolCleaning')) {
+    if (typeString.contains('Cleaning') ||
+        typeString.contains('poolCleaning')) {
       if (typeString.contains('pool')) {
         return Icons.pool_outlined;
       }
@@ -174,9 +172,7 @@ class _TaskRow extends StatelessWidget {
         Navigator.push(
           context,
           MaterialPageRoute(
-            builder: (_) => ScheduledTaskDetailScreen(
-              scheduledTaskId: task.id,
-            ),
+            builder: (_) => ScheduledTaskDetailScreen(scheduledTaskId: task.id),
           ),
         );
       },
@@ -187,9 +183,8 @@ class _TaskRow extends StatelessWidget {
             Navigator.push(
               context,
               MaterialPageRoute(
-                builder: (_) => ScheduledTaskDetailScreen(
-                  scheduledTaskId: task.id,
-                ),
+                builder: (_) =>
+                    ScheduledTaskDetailScreen(scheduledTaskId: task.id),
               ),
             );
           },

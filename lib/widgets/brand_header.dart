@@ -16,10 +16,7 @@ class BrandHeader extends StatelessWidget {
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                'DIATOMÉ',
-                style: Theme.of(context).textTheme.displayLarge,
-              ),
+              Text('DIATOMÉ', style: Theme.of(context).textTheme.displayLarge),
               const SizedBox(height: 2),
               Text(
                 'Care, beautifully organized.',

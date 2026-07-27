@@ -37,7 +37,10 @@ class _CalendarScreenState extends State<CalendarScreen> {
             _buildCustomHeader(),
             Expanded(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 18,
+                  vertical: 16,
+                ),
                 child: Center(
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 440),
@@ -61,11 +64,11 @@ class _CalendarScreenState extends State<CalendarScreen> {
                         const SizedBox(height: 24),
                         Text(
                           'Interventi del ${_selectedDate.day}/${_selectedDate.month}/${_selectedDate.year}',
-                          style:
-                              Theme.of(context).textTheme.bodyLarge?.copyWith(
-                            color: AppColors.navy,
-                            fontWeight: FontWeight.w600,
-                          ),
+                          style: Theme.of(context).textTheme.bodyLarge
+                              ?.copyWith(
+                                color: AppColors.navy,
+                                fontWeight: FontWeight.w600,
+                              ),
                         ),
                         const SizedBox(height: 12),
                         if (tasksForDay.isEmpty)
@@ -74,18 +77,16 @@ class _CalendarScreenState extends State<CalendarScreen> {
                             decoration: BoxDecoration(
                               color: Colors.white,
                               borderRadius: BorderRadius.circular(14),
-                              border:
-                                  Border.all(color: AppColors.border, width: 1),
+                              border: Border.all(
+                                color: AppColors.border,
+                                width: 1,
+                              ),
                             ),
                             child: Center(
                               child: Text(
                                 'Nessun intervento programmato',
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .bodyMedium
-                                    ?.copyWith(
-                                      color: AppColors.secondary,
-                                    ),
+                                style: Theme.of(context).textTheme.bodyMedium
+                                    ?.copyWith(color: AppColors.secondary),
                               ),
                             ),
                           )
@@ -94,8 +95,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
                             children: tasksForDay
                                 .map(
                                   (task) => Padding(
-                                    padding:
-                                        const EdgeInsets.only(bottom: 12),
+                                    padding: const EdgeInsets.only(bottom: 12),
                                     child: ScheduledTaskCard(
                                       task: task,
                                       onTap: () {
@@ -161,7 +161,11 @@ class _CalendarScreenState extends State<CalendarScreen> {
         GestureDetector(
           onTap: () {
             setState(() {
-              _displayMonth = DateTime(_displayMonth.year, _displayMonth.month - 1, 1);
+              _displayMonth = DateTime(
+                _displayMonth.year,
+                _displayMonth.month - 1,
+                1,
+              );
             });
           },
           child: Container(
@@ -173,11 +177,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
               border: Border.all(color: AppColors.border, width: 1),
             ),
             child: const Center(
-              child: Icon(
-                Icons.chevron_left,
-                color: AppColors.navy,
-                size: 20,
-              ),
+              child: Icon(Icons.chevron_left, color: AppColors.navy, size: 20),
             ),
           ),
         ),
@@ -191,7 +191,11 @@ class _CalendarScreenState extends State<CalendarScreen> {
         GestureDetector(
           onTap: () {
             setState(() {
-              _displayMonth = DateTime(_displayMonth.year, _displayMonth.month + 1, 1);
+              _displayMonth = DateTime(
+                _displayMonth.year,
+                _displayMonth.month + 1,
+                1,
+              );
             });
           },
           child: Container(
@@ -203,11 +207,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
               border: Border.all(color: AppColors.border, width: 1),
             ),
             child: const Center(
-              child: Icon(
-                Icons.chevron_right,
-                color: AppColors.navy,
-                size: 20,
-              ),
+              child: Icon(Icons.chevron_right, color: AppColors.navy, size: 20),
             ),
           ),
         ),
@@ -241,9 +241,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
             onTap: () {
               Navigator.push(
                 context,
-                MaterialPageRoute(
-                  builder: (_) => const ScheduleTaskScreen(),
-                ),
+                MaterialPageRoute(builder: (_) => const ScheduleTaskScreen()),
               ).then((_) {
                 setState(() {});
               });
@@ -277,7 +275,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
       'Settembre',
       'Ottobre',
       'Novembre',
-      'Dicembre'
+      'Dicembre',
     ];
     return months[month - 1];
   }

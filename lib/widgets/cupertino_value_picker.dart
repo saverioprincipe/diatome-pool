@@ -49,10 +49,7 @@ class _CupertinoValuePickerState extends State<CupertinoValuePicker> {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(
-              widget.label,
-              style: Theme.of(context).textTheme.bodyMedium,
-            ),
+            Text(widget.label, style: Theme.of(context).textTheme.bodyMedium),
             Text(
               widget.valueFormatter(_selectedValue),
               style: Theme.of(context).textTheme.titleLarge,
@@ -64,20 +61,26 @@ class _CupertinoValuePickerState extends State<CupertinoValuePicker> {
   }
 
   void _showPickerModal(BuildContext context) {
-    final itemCount = (((widget.maxValue - widget.minValue) / widget.step).round() + 1);
-    final initialItem = ((widget.initialValue - widget.minValue) / widget.step).round();
+    final itemCount =
+        (((widget.maxValue - widget.minValue) / widget.step).round() + 1);
+    final initialItem = ((widget.initialValue - widget.minValue) / widget.step)
+        .round();
 
     showCupertinoModalPopup(
       context: context,
       builder: (BuildContext context) => Container(
         height: 216,
         padding: const EdgeInsets.only(top: 6),
-        margin: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+        margin: EdgeInsets.only(
+          bottom: MediaQuery.of(context).viewInsets.bottom,
+        ),
         color: CupertinoColors.systemBackground.resolveFrom(context),
         child: SafeArea(
           top: false,
           child: CupertinoPicker(
-            scrollController: FixedExtentScrollController(initialItem: initialItem),
+            scrollController: FixedExtentScrollController(
+              initialItem: initialItem,
+            ),
             itemExtent: 32,
             onSelectedItemChanged: (int index) {
               final newValue = widget.minValue + (index * widget.step);
@@ -88,9 +91,7 @@ class _CupertinoValuePickerState extends State<CupertinoValuePicker> {
             },
             children: List<Widget>.generate(itemCount, (int index) {
               final value = widget.minValue + (index * widget.step);
-              return Center(
-                child: Text(widget.valueFormatter(value)),
-              );
+              return Center(child: Text(widget.valueFormatter(value)));
             }),
           ),
         ),

@@ -41,32 +41,26 @@ class UpcomingInterventionsCard extends StatelessWidget {
             style: Theme.of(context).textTheme.titleLarge,
           ),
           const SizedBox(height: 10),
-          ...List.generate(
-            interventions.length,
-            (index) {
-              final (name, date) = interventions[index];
-              return Padding(
-                padding: EdgeInsets.only(
-                  bottom: index < interventions.length - 1 ? 8 : 0,
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Expanded(
-                      child: Text(
-                        name,
-                        style: Theme.of(context).textTheme.bodyMedium,
-                      ),
+          ...List.generate(interventions.length, (index) {
+            final (name, date) = interventions[index];
+            return Padding(
+              padding: EdgeInsets.only(
+                bottom: index < interventions.length - 1 ? 8 : 0,
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Expanded(
+                    child: Text(
+                      name,
+                      style: Theme.of(context).textTheme.bodyMedium,
                     ),
-                    Text(
-                      date,
-                      style: Theme.of(context).textTheme.bodySmall,
-                    ),
-                  ],
-                ),
-              );
-            },
-          ),
+                  ),
+                  Text(date, style: Theme.of(context).textTheme.bodySmall),
+                ],
+              ),
+            );
+          }),
           const SizedBox(height: 10),
           GestureDetector(
             onTap: onCalendarTap,

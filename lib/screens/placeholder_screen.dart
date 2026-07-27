@@ -4,10 +4,7 @@ import '../theme/app_theme.dart';
 class PlaceholderScreen extends StatelessWidget {
   final String title;
 
-  const PlaceholderScreen({
-    super.key,
-    required this.title,
-  });
+  const PlaceholderScreen({super.key, required this.title});
 
   @override
   Widget build(BuildContext context) {
@@ -21,15 +18,9 @@ class PlaceholderScreen extends StatelessWidget {
             color: AppTheme.textSecondary,
           ),
           const SizedBox(height: 16),
-          Text(
-            title,
-            style: Theme.of(context).textTheme.headlineSmall,
-          ),
+          Text(title, style: Theme.of(context).textTheme.headlineSmall),
           const SizedBox(height: 8),
-          Text(
-            'Coming soon',
-            style: Theme.of(context).textTheme.bodyMedium,
-          ),
+          Text('Coming soon', style: Theme.of(context).textTheme.bodyMedium),
         ],
       ),
     );

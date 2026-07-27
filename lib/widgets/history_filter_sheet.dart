@@ -71,9 +71,9 @@ class _HistoryFilterSheetState extends State<HistoryFilterSheet> {
                 children: [
                   Text(
                     'Filtri avanzati',
-                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                          color: AppColors.navy,
-                        ),
+                    style: Theme.of(
+                      context,
+                    ).textTheme.titleLarge?.copyWith(color: AppColors.navy),
                   ),
                   GestureDetector(
                     onTap: () => Navigator.pop(context),
@@ -112,7 +112,8 @@ class _HistoryFilterSheetState extends State<HistoryFilterSheet> {
                     label: 'Controlli acqua',
                     selected: selectedType == InterventionType.waterControl,
                     onTap: () => setState(() {
-                      selectedType = selectedType == InterventionType.waterControl
+                      selectedType =
+                          selectedType == InterventionType.waterControl
                           ? null
                           : InterventionType.waterControl;
                     }),
@@ -121,7 +122,8 @@ class _HistoryFilterSheetState extends State<HistoryFilterSheet> {
                     label: 'Manutenzioni',
                     selected: selectedType == InterventionType.maintenance,
                     onTap: () => setState(() {
-                      selectedType = selectedType == InterventionType.maintenance
+                      selectedType =
+                          selectedType == InterventionType.maintenance
                           ? null
                           : InterventionType.maintenance;
                     }),
@@ -157,14 +159,14 @@ class _HistoryFilterSheetState extends State<HistoryFilterSheet> {
 
               // Note
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 10,
+                ),
                 decoration: BoxDecoration(
                   color: AppColors.softBlue,
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(
-                    color: AppColors.border,
-                    width: 0.5,
-                  ),
+                  border: Border.all(color: AppColors.border, width: 0.5),
                 ),
                 child: Row(
                   children: [
@@ -178,10 +180,7 @@ class _HistoryFilterSheetState extends State<HistoryFilterSheet> {
                       fillColor: WidgetStateProperty.all(
                         onlyWithNotes ? AppColors.blue : Colors.transparent,
                       ),
-                      side: BorderSide(
-                        color: AppColors.secondary,
-                        width: 1.5,
-                      ),
+                      side: BorderSide(color: AppColors.secondary, width: 1.5),
                     ),
                     const SizedBox(width: 10),
                     Expanded(

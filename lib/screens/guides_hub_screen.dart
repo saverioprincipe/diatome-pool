@@ -25,10 +25,7 @@ class GuidesHubScreen extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: AppColors.softBlue,
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(
-                    color: AppColors.border,
-                    width: 0.5,
-                  ),
+                  border: Border.all(color: AppColors.border, width: 0.5),
                 ),
                 child: Icon(
                   Icons.arrow_back_rounded,
@@ -69,7 +66,8 @@ class GuidesHubScreen extends StatelessWidget {
                 const SizedBox(height: 20),
                 _GuideCard(
                   title: 'Guida al controllo dell\'acqua',
-                  description: 'Impara a controllare i parametri dell\'acqua: pH, cloro e salinità',
+                  description:
+                      'Impara a controllare i parametri dell\'acqua: pH, cloro e salinità',
                   icon: Icons.water_drop_rounded,
                   onTap: () {
                     Navigator.push(
@@ -83,7 +81,8 @@ class GuidesHubScreen extends StatelessWidget {
                 const SizedBox(height: 12),
                 _GuideCard(
                   title: 'Guida alla manutenzione',
-                  description: 'Scopri le procedure di manutenzione e pulizia della piscina',
+                  description:
+                      'Scopri le procedure di manutenzione e pulizia della piscina',
                   icon: Icons.build_rounded,
                   onTap: () {
                     Navigator.push(
@@ -128,10 +127,7 @@ class _GuideCard extends StatelessWidget {
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(
-              color: AppColors.border,
-              width: 0.5,
-            ),
+            border: Border.all(color: AppColors.border, width: 0.5),
             boxShadow: [
               BoxShadow(
                 color: const Color(0xFF071A46).withValues(alpha: 0.06),
@@ -150,11 +146,7 @@ class _GuideCard extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Center(
-                  child: Icon(
-                    icon,
-                    color: AppColors.blue,
-                    size: 24,
-                  ),
+                  child: Icon(icon, color: AppColors.blue, size: 24),
                 ),
               ),
               const SizedBox(width: 12),
